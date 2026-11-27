@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--act);outline-
 .proxy{background:var(--ink);color:var(--surface);font-size:.78rem;font-weight:700;padding:8px 18px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex:none}
 .proxy button{border:0;background:var(--adm);color:#fff;border-radius:8px;padding:5px 9px;font-size:.72rem;font-weight:800;white-space:nowrap}
 .body{flex:1;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
-.pad{padding:14px max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px));display:grid;gap:16px}
+.pad{padding:14px max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .sect{display:grid;gap:10px}
 .cap{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .names{display:flex;flex-wrap:wrap;gap:8px}
@@ -72,6 +72,7 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--act);outline-
 .cta.dark{background:var(--ink);color:var(--surface)}
 .sec{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;font-weight:700;width:100%}
 .sec:disabled{opacity:.45}
+.more{margin:12px 0 6px}
 .link{border:0;background:none;color:var(--adm);font-weight:700;padding:6px 0;text-decoration:underline;justify-self:center}
 .note{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
 .note svg{flex:none;width:18px;height:18px;color:var(--good);margin-top:1px}
@@ -81,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--act);outline-
 .field{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--surface);color:var(--ink)}
 .field:focus{border-color:var(--act);outline:none}
 
-.sticky{position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 18px 10px;display:grid;gap:10px}
+.sticky{position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 18px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .rakbar{display:flex;align-items:center;gap:10px;background:var(--hs);border-radius:14px;padding:8px 8px 8px 14px;font-size:.86rem}
 .rakbar .grow{flex:1;min-width:0}.rakbar small{display:block;font-size:.66rem;color:var(--h);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .rakbar b{font-size:.98rem;overflow-wrap:anywhere}
@@ -116,8 +117,11 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--act);outline-
 .bar-b{flex:none;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 
 .scrim{position:absolute;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:flex-end}
-.sheet{background:var(--surface);width:100%;border-radius:24px 24px 0 0;max-height:94%;overflow-y:auto;padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+.sheet{background:var(--surface);width:100%;border-radius:24px 24px 0 0;max-height:94%;overflow-y:auto;padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);justify-self:center;margin-bottom:2px}
+.shead{position:relative;display:flex;justify-content:center;align-items:center;min-height:36px;margin:0 -6px -6px}
+.shead .grab{margin:0}
+.xbtn{position:absolute;right:0;top:2px;width:36px;height:36px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:1rem;font-weight:800;display:grid;place-items:center;cursor:pointer}
 .sheet h3{margin:0;font-size:1.15rem}
 .sheet p{margin:0;color:var(--ink2);font-size:.88rem}
 .hero{display:flex;gap:14px;align-items:flex-start}
@@ -146,6 +150,7 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--act);outline-
 .sumline .f{font-size:.82rem;color:var(--ink2);min-width:0;overflow-wrap:anywhere}.sumline .t{font-size:1.5rem;font-weight:800;white-space:nowrap;color:var(--h)}
 .editnote{font-size:.78rem;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:9px 12px;font-weight:600}
 .duo{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.delbtn{color:var(--bad);border-color:var(--bad-soft);font-size:.9rem}.delbtn.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
 .rakin{display:flex;gap:8px}.rakin input{flex:1;min-width:0;font-size:16px}
 .mini{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 11px;font-size:.78rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .mini.adm{background:var(--adm);border-color:var(--adm);color:var(--adm-ink)}
@@ -283,12 +288,13 @@ function syncNow(){
   var chain=Promise.resolve();
   Object.keys(groups).forEach(function(k){chain=chain.then(function(){
     var es=groups[k],via=es[0].via;
-    var body={a:'kirim',entries:es.map(function(e){return {id:e.id,sku:e.sku,nama:e.nama,loc:e.loc,rak:e.rak,by:e.by,via:e.via||'',lsn:e.lsn,pcs:e.pcs,time:e.time,periode:e.periode}})};
+    var body={a:'kirim',entries:es.map(function(e){return {id:e.id,sku:e.sku,nama:e.nama,loc:e.loc,rak:e.rak,by:e.by,via:e.via||'',lsn:e.hapus?0:e.lsn,pcs:e.hapus?0:e.pcs,time:e.time,periode:e.periode,hapus:e.hapus?1:0}})};
     if(via&&S.admin){body.kode=S.admin.kode;body.oleh=S.admin.nama}
     return api(null,body).then(function(r){
       var ok={};(r.diterima||[]).forEach(function(id){ok[id]=1});
       var tolak={};(r.ditolak||[]).forEach(function(x){tolak[x.id]=x.alasan});
       S.entries.forEach(function(e){if(ok[e.id]){e.synced=true;delete e.err}else if(tolak[e.id]){e.err=tolak[e.id]}});
+      S.entries=S.entries.filter(function(e){return !(e.hapus&&e.synced)});
       save();
     });
   })});
@@ -317,7 +323,7 @@ function li(l){var i=S.lokasi.indexOf(l);return (i<0?0:i)%HUES}
 function hv(l){var i=li(l);return '--h:var(--l'+i+');--hs:var(--l'+i+'-s);--hue:var(--l'+i+')'}
 function short(l){return String(l).split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase()}
 function sk(){return S.user+'|'+S.loc}
-function mine(){return S.entries.filter(function(e){return e.by===S.user&&e.loc===S.loc&&e.periode===S.periode})}
+function mine(){return S.entries.filter(function(e){return !e.hapus&&e.by===S.user&&e.loc===S.loc&&e.periode===S.periode})}
 function myQ(sku){return mine().filter(function(e){return e.sku===sku}).reduce(function(a,e){return a+e.qty},0)}
 function myHas(sku){return mine().some(function(e){return e.sku===sku})}
 function pend(){return S.entries.filter(function(e){return !e.synced&&!e.err}).length}
@@ -355,7 +361,7 @@ function render(){
   if(U.sheet==='lock')h+=lockSheet();
   if(U.sheet==='rak')h+=rakSheet();
   if(U.sheet==='proxy')h+=proxySheet();
-  if(U.zoom&&U.cur&&item(U.cur).img)h+='<button class="zoombox" data-a="unzoom" aria-label="Tutup foto"><div><img src="'+esc(item(U.cur).img.replace(/sz=w\d+/,'sz=w800'))+'" alt=""><p>Ketuk di mana saja untuk menutup</p></div></button>';
+  if(U.zoom&&U.cur&&item(U.cur).img)h+='<button class="zoombox" data-a="unzoom" aria-label="Tutup foto"><div><img src="'+esc(item(U.cur).img.replace(/sz=w\d+/,'sz=w800'))+'" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.src=\''+esc(item(U.cur).img)+'\'"><p>Ketuk di mana saja untuk menutup</p></div></button>';
   if(U.toast)h+='<div class="toast" role="status">'+esc(U.toast)+'</div>';
   var keep=document.activeElement&&document.activeElement.id,body=$app.querySelector('.body'),st=body?body.scrollTop:0,scr=S.screen+S.mode+U.atab;
   $app.innerHTML=h;U.enter=false;
@@ -371,31 +377,51 @@ function login(){
   return top('Stock opname',(S.periode?'Periode '+esc(S.periode)+' · ':'')+'Faozansport',null,'','background:var(--act)')+'<div class="body"><div class="pad">'+
   (!ready?'<div class="note '+(navigator.onLine?'':'warn')+'">'+(navigator.onLine?'<span class="spin"></span>':I.alert)+'<span>'+(navigator.onLine?'Mengambil data barang dari spreadsheet…':'Data barang belum ada di HP ini. Sambungkan ke internet sekali untuk mengunduhnya.')+(U.netErr?'<br><b>'+esc(U.netErr)+'</b>':'')+'</span></div>':'')+
   '<div class="sect"><div class="cap">Siapa yang menghitung</div><div class="names">'+S.karyawan.map(function(n){return '<button class="pillbtn" aria-pressed="'+(S.user===n)+'" data-a="user" data-v="'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div></div>'+
-  '<div class="sect"><div class="cap">Lokasi</div><div class="locs">'+S.lokasi.map(function(l){var st=S.user?S.sheets[S.user+'|'+l]:null;var c=S.user?uniq(S.entries.filter(function(e){return e.by===S.user&&e.loc===l&&e.periode===S.periode}).map(function(e){return e.sku})).length:0;
+  '<div class="sect"><div class="cap">Lokasi</div><div class="locs">'+S.lokasi.map(function(l){var st=S.user?S.sheets[S.user+'|'+l]:null;var c=S.user?uniq(S.entries.filter(function(e){return !e.hapus&&e.by===S.user&&e.loc===l&&e.periode===S.periode}).map(function(e){return e.sku})).length:0;
     return '<button class="locbtn" style="'+hv(l)+'" aria-pressed="'+(S.loc===l)+'" data-a="loc" data-v="'+esc(l)+'"><span class="mk">'+short(l)+'</span><span class="grow"><b>'+esc(l)+'</b><small>'+(st&&/^locked/.test(st)?'Sudah dikunci':c?'Draf · '+c+' barang':'Belum mulai')+'</small></span></button>'}).join('')+'</div></div>'+
   '<button class="cta" data-a="start" '+(S.user&&S.loc&&ready?'':'disabled')+'>Mulai menghitung</button>'+
   (ready?'<div class="note">'+I.check+'<span>'+fmt(S.items.length)+' barang tersimpan di HP, diperbarui '+tgl(S.itemsTime)+'. Bisa dipakai tanpa kuota.</span></div>':'')+
+  (ready?fotoNote():'')+
   '<button class="link" data-a="refresh">Perbarui data barang</button>'+
   '<button class="link" data-a="toAdmin" style="color:var(--muted)">Masuk sebagai admin</button>'+
   '</div></div>';
 }
+function fotoInfo(){try{return JSON.parse(localStorage.getItem('opname-foto')||'null')}catch(e){return null}}
+function fotoNote(){var f=U.foto,n=S.items.filter(function(i){return i.img}).length;if(!n)return '';
+  if(f&&f.run)return '<div class="note"><span class="spin"></span><span>Menyimpan foto barang… '+fmt(f.done)+' dari '+fmt(f.total)+'. Biarkan layar menyala.</span></div>';
+  var i=fotoInfo();
+  return '<div class="note'+(i&&i.ok>=n*0.95?'':' warn')+'">'+(i&&i.ok>=n*0.95?I.check:I.alert)+'<span>'+(i?fmt(i.ok)+' dari '+fmt(n)+' foto tersimpan di HP ('+tgl(i.t)+').':'Foto barang belum tersimpan di HP. Tanpa internet, foto tidak muncul.')+'</span></div>'+
+    '<button class="link" data-a="fotoAll">'+(i?'Simpan ulang semua foto':'Simpan semua foto untuk dipakai tanpa internet')+'</button>'}
+function simpanFoto(){
+  if(U.foto&&U.foto.run)return;
+  if(!navigator.onLine){toast('Butuh internet (sebaiknya Wi-Fi) untuk menyimpan foto.');return}
+  var list=uniq(S.items.filter(function(i){return i.img}).map(function(i){return i.img}));
+  var f=U.foto={run:true,done:0,total:list.length,ok:0},k=0,last=0;
+  function one(url,retry){return new Promise(function(ok){var im=new Image();im.referrerPolicy='no-referrer';
+    im.onload=function(){ok(true)};im.onerror=function(){if(retry)setTimeout(function(){one(url,false).then(ok)},1500);else ok(false)};im.src=url})}
+  function next(){if(k>=list.length)return Promise.resolve();var u=list[k++];return one(u,true).then(function(r){f.done++;if(r)f.ok++;
+    if(Date.now()-last>700){last=Date.now();if(S.mode!=='admin'&&S.screen==='login')render()}return next()})}
+  Promise.all([next(),next(),next(),next()]).then(function(){f.run=false;
+    try{localStorage.setItem('opname-foto',JSON.stringify({ok:f.ok,t:Date.now()}))}catch(e){}
+    toast(f.ok===f.total?'Semua foto tersimpan di HP':fmt(f.ok)+' dari '+fmt(f.total)+' foto tersimpan. Sisanya gagal, coba lagi nanti.')})}
 function uniq(a){var m={},o=[];a.forEach(function(x){if(!m[x]){m[x]=1;o.push(x)}});return o}
 function cats(){var m={};S.items.forEach(function(i){if(i.kat)m[i.kat]=(m[i.kat]||0)+1});return Object.keys(m).sort()}
 function list(){
   var q=U.q.trim(),lk=locked();
   var its=S.items.filter(function(i){return (U.cat==='all'||i.kat===U.cat)&&(!q||matchQ(i,q))});
   var doneSkus=uniq(mine().map(function(e){return e.sku}));
-  var LIM=60,shown=its.slice(0,LIM);
+  var LIM=U.lim||60,shown=its.slice(0,LIM);
   return proxyBar()+top(S.loc,(lk?'Terkunci':'Draf')+' · '+doneSkus.length+' barang dihitung','toLogin',S.user)+'<div class="body">'+
   '<div class="sticky">'+
     (lk?'<div class="note">'+I.lock+'<span>Lembar ini sudah dikunci. Hanya admin yang bisa mengubah.</span></div>':'<div class="rakbar"><span class="grow"><small>Rak yang dihitung</small><b>'+esc(S.rak||'Belum diisi')+'</b></span><button class="mini act" data-a="pickRak">Ganti rak</button></div>')+
-    '<label class="searchbox">'+I.search+'<input id="q" type="search" enterkeyhint="search" placeholder="Ketik nama atau SKU barang" value="'+esc(U.q)+'" autocomplete="off" aria-label="Cari barang">'+(U.q?'<button class="clear" data-a="clearq" aria-label="Hapus pencarian">✕</button>':'')+'</label>'+
+    '<label class="searchbox">'+I.search+'<input id="q" type="search" enterkeyhint="search" placeholder="Cari nama atau SKU" value="'+esc(U.q)+'" autocomplete="off" aria-label="Cari barang">'+(U.q?'<button class="clear" data-a="clearq" aria-label="Hapus pencarian">✕</button>':'')+'</label>'+
     '<div class="cats"><button class="cat" aria-pressed="'+(U.cat==='all')+'" data-a="cat" data-v="all">Semua</button><button class="cat" aria-pressed="'+(U.cat==='__done')+'" data-a="cat" data-v="__done">Sudah dihitung ('+doneSkus.length+')</button>'+cats().map(function(c){return '<button class="cat" aria-pressed="'+(U.cat===c)+'" data-a="cat" data-v="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
   '</div>'+
   (function(){if(U.cat==='__done'){shown=doneSkus.map(item).filter(function(i){return !q||matchQ(i,q)});its=shown}return ''})()+
-  '<div class="hint">'+(q?its.length+' barang cocok dengan “'+esc(q)+'”':fmt(its.length)+' barang')+(its.length>LIM&&U.cat!=='__done'?'. Menampilkan '+LIM+' pertama, ketik untuk mencari.':'')+'</div>'+
+  '<div class="hint">'+(q?its.length+' barang cocok dengan “'+esc(q)+'”':fmt(its.length)+' barang')+(its.length>LIM&&U.cat!=='__done'?'. Menampilkan '+fmt(LIM)+' pertama.':'')+'</div>'+
   '<div class="list">'+(shown.map(function(it){var has=myHas(it.sku);var rk=uniq(mine().filter(function(e){return e.sku===it.sku}).map(function(e){return e.rak}));var pe=mine().some(function(e){return e.sku===it.sku&&!e.synced});
     return '<button class="row '+(has?'done':'')+'" data-a="open" data-v="'+esc(it.sku)+'"><span class="ph">'+pic(it)+'</span><span class="grow"><span class="nm">'+hl(it.nama,q)+'</span><span class="sku num">'+esc(it.sku)+'</span><span class="tags">'+rk.map(function(r){return '<span class="tag rk">'+esc(r)+'</span>'}).join('')+(pe?'<span class="tag q">Belum terkirim</span>':'')+'</span></span><span class="cnt '+(has?'':'empty')+'"><b class="num">'+(has?fmt(myQ(it.sku)):'0')+'</b><span>'+(has?'pcs':'belum')+'</span></span></button>'}).join('')||'<div class="note" style="margin:0 6px">Tidak ada barang yang cocok. Coba kata lain atau cek SKU.</div>')+'</div>'+
+  (its.length>LIM&&U.cat!=='__done'?'<button class="sec more" data-a="more">Tampilkan '+fmt(Math.min(100,its.length-LIM))+' barang berikutnya · sisa '+fmt(its.length-LIM)+'</button>':'')+
   '</div><div class="bar-b"><button class="cta dark" data-a="toSummary">'+(lk?'Lihat ringkasan':'Cek ringkasan dan selesai · '+doneSkus.length+' barang')+'</button></div>';
 }
 function qtyTotal(){return (+U.qty.LSN||0)*12+(+U.qty.PCS||0)}
@@ -410,7 +436,7 @@ function countSheet(){
   var hist=all.length?'<div class="rakhist"><div class="hd"><span>Sudah dihitung di '+esc(S.loc)+'</span><span>PCS</span></div>'+
     all.map(function(e){return '<div class="r '+(e.rak===S.rak?'here':'')+'"><span class="grow"><b>'+esc(e.rak)+'</b><small>'+hm(e.time)+(e.raw?' · '+esc(e.raw):'')+(e.synced?'':' · belum terkirim')+(e.via?' · diinput admin':'')+(e.err?' · ditolak: '+esc(e.err):'')+'</small></span><b class="num">'+fmt(e.qty)+'</b>'+(lk?'':'<button class="mini" data-a="editEntry" data-v="'+esc(e.id)+'">Ubah</button>')+'</div>'}).join('')+
     '<div class="ft"><span>Total</span><span class="num">'+fmt(myQ(it.sku))+'</span></div></div>':'';
-  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi jumlah"><div class="grab"></div>'+
+  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi jumlah"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div>'+
   '<div class="hero"><button class="bigph" data-a="zoom" aria-label="Perbesar foto">'+pic(it,true)+'</button><div class="grow"><div class="nm">'+esc(it.nama)+'</div><div class="facts"><span class="fact num">'+esc(it.sku)+'</span>'+(it.kat?'<span class="fact">'+esc(it.kat)+'</span>':'')+'<span class="fact loc">'+esc(S.loc)+'</span></div></div></div>'+hist+
   (lk?'<div class="note">'+I.lock+'<span>Lembar sudah dikunci, angka tidak bisa diubah dari HP karyawan.</span></div><button class="sec" data-a="closeSheet">Tutup</button>':
   '<div class="formhd"><span>'+(editing?'Ubah hitungan '+esc(editing.rak):'Hitungan baru di '+esc(S.rak))+'</span><small>isi yang ada saja</small></div>'+
@@ -420,16 +446,18 @@ function countSheet(){
   '<div class="sumline"><span class="f">'+(txt?esc(txt)+' =':'Total yang disimpan')+'</span><span class="t num">'+fmt(total)+' PCS</span></div>'+
   (all.length&&!editing&&total?'<div style="font-size:.8rem;color:var(--muted);text-align:center">Total setelah disimpan: <b class="num" style="color:var(--ink)">'+fmt(others+total)+' PCS</b></div>':'')+
   (total>=5000?'<div class="editnote">Angkanya besar sekali. Pastikan tidak salah ketik.</div>':'')+
-  '<div class="duo"><button class="sec" data-a="closeSheet">Batal</button><button class="cta" data-a="saveCount" '+(total>0||editing?'':'disabled')+'>'+(editing?'Simpan perubahan':sameRak?'Tambahkan':'Simpan')+'</button></div>')+
+  '<div class="duo"><button class="sec" data-a="closeSheet">Batal</button><button class="cta" data-a="saveCount" '+(total>0||editing?'':'disabled')+'>'+(editing?'Simpan perubahan':sameRak?'Tambahkan':'Simpan')+'</button></div>'+
+  (editing?'<button class="sec delbtn'+(U.delSure?' sure':'')+'" data-a="delEntry">'+(U.delSure?'Yakin? Tekan sekali lagi untuk menghapus':'Hapus hitungan '+esc(editing.rak)+' ('+fmt(editing.qty)+' PCS)')+'</button>':''))+
   '</div></div>';
 }
-function rakSheet(){var rs=(S.raks[S.loc]||[]).slice();mine().forEach(function(e){if(rs.indexOf(e.rak)<0)rs.push(e.rak)});var must=!S.rak;
-  return '<div class="scrim" '+(must?'':'data-a="closeSheet"')+'><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi rak"><div class="grab"></div>'+
+function rakKanon(v){var rs=S.raks[S.loc]||[];for(var i=0;i<rs.length;i++)if(rs[i].toLowerCase()===v.toLowerCase())return rs[i];return v}
+function rakSheet(){var rs=(S.raks[S.loc]||[]).slice();mine().forEach(function(e){if(!rs.some(function(r){return r.toLowerCase()===String(e.rak).toLowerCase()}))rs.push(e.rak)});var must=!S.rak;
+  return '<div class="scrim" '+(must?'':'data-a="closeSheet"')+'><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi rak"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="'+(must?'toLogin':'closeSheet')+'" aria-label="Tutup">✕</button></div>'+
   '<h3>Rak mana yang kamu hitung?</h3><p>'+esc(S.loc)+'. <b style="color:var(--bad)">Wajib diisi</b> sebelum menghitung, dan bisa diganti kapan saja.</p>'+
+  (rs.length?'<div class="cap">Pilih rak</div><div class="names">'+rs.map(function(r){return '<button class="pillbtn" aria-pressed="'+(S.rak===r)+'" data-a="setRak" data-v="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div><div class="cap">Rak lain? Tulis di sini</div>':'')+
   '<div class="rakin"><input id="rakNew" class="field" enterkeyhint="done" placeholder="Tulis rak, mis. Rak D, Etalase kiri" aria-label="Nama rak" value="'+esc(U.rakDraft)+'"><button class="mini act" data-a="rakCustom" '+(U.rakDraft.trim()?'':'disabled')+'>Pakai</button></div>'+
-  (rs.length?'<div class="cap">Pernah ditulis di lokasi ini</div><div class="names">'+rs.map(function(r){return '<button class="pillbtn" aria-pressed="'+(S.rak===r)+'" data-a="setRak" data-v="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div>':'')+
   (must?'<button class="sec" data-a="'+(S.proxy?'endProxy':'toLogin')+'">'+(S.proxy?'Batal, kembali ke admin':'Kembali pilih lokasi')+'</button>':'<button class="sec" data-a="closeSheet">Tutup</button>')+'</div></div>'}
-function lockSheet(){return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Kunci lembar"><div class="grab"></div><h3>Kunci lembar '+esc(S.loc)+'?</h3><p>Setelah dikunci, angka tidak bisa diubah lagi dari HP karyawan. Hanya admin yang bisa mengoreksi.'+(navigator.onLine?'':' Kamu sedang offline, jadi lembar dikunci di HP dulu dan terkirim otomatis saat ada sinyal.')+'</p><button class="cta" data-a="doLock">Ya, selesai dan kunci</button><button class="sec" data-a="closeSheet">Belum, kembali</button></div></div>'}
+function lockSheet(){return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Kunci lembar"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div><h3>Kunci lembar '+esc(S.loc)+'?</h3><p>Setelah dikunci, angka tidak bisa diubah lagi dari HP karyawan. Hanya admin yang bisa mengoreksi.'+(navigator.onLine?'':' Kamu sedang offline, jadi lembar dikunci di HP dulu dan terkirim otomatis saat ada sinyal.')+'</p><button class="cta" data-a="doLock">Ya, selesai dan kunci</button><button class="sec" data-a="closeSheet">Belum, kembali</button></div></div>'}
 function summary(){
   var ents=mine(),skus=uniq(ents.map(function(e){return e.sku})),tot=ents.reduce(function(a,e){return a+e.qty},0),st=S.sheets[sk()],lk=/^locked/.test(st||'');
   var raks=uniq(ents.map(function(e){return e.rak})),np=ents.filter(function(e){return !e.synced}).length,errs=ents.filter(function(e){return e.err});
@@ -473,7 +501,7 @@ function loadAdmin(){if(!S.admin)return;U.adLoading=true;render();
 function agg(){var t={};((U.ad&&U.ad.hitungan)||[]).forEach(function(e){var r=t[e.sku]||(t[e.sku]={total:0,by:{},rows:[]});r.total+=e.qty;r.by[e.loc]=(r.by[e.loc]||0)+e.qty;r.rows.push(e)});return t}
 function missing(sku){var done={};(U.ad.hitungan||[]).forEach(function(e){if(e.sku===sku)done[e.loc+'|'+e.rak]=1});var out=[];Object.keys(U.ad.rakLalu||{}).forEach(function(k){var p=k.split('|');if(p[0]===sku&&!done[p[1]+'|'+p[2]])out.push({loc:p[1],rak:p[2],qty:U.ad.rakLalu[k]})});return out}
 function matchRows(){var t=agg(),acc=(U.ad&&U.ad.stokAccurate)||{};return S.items.filter(function(i){return acc[i.sku]!=null||t[i.sku]}).map(function(i){var c=(t[i.sku]&&t[i.sku].total)||0,a=acc[i.sku]||0,d=c-a;return {it:i,c:c,a:a,d:d,miss:d<=-U.thr?missing(i.sku):[]}})}
-function atop(t,sub){return top(t,sub,null,'Admin · '+S.admin.nama,'background:var(--adm)')}
+function atop(t,sub){return top(t,sub,U.atab!=='home'?'aHome':'logoutAdmin','Admin · '+S.admin.nama,'background:var(--adm)')}
 function admin(){
   if(!U.ad&&!U.adLoading&&!U.netErr&&navigator.onLine)setTimeout(loadAdmin,0);
   var hasAcc=U.ad&&Object.keys(U.ad.stokAccurate||{}).length;
@@ -546,7 +574,7 @@ function aData(){
   '</div></div>';
 }
 function proxySheet(){
-  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Input atas nama"><div class="grab"></div>'+
+  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Input atas nama"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div>'+
   '<h3>Input atas nama karyawan</h3><p>Hitungan yang sudah ia kirim tetap ada, dan kamu melanjutkan dari situ.</p>'+
   '<div class="cap">Karyawan</div><div class="names">'+S.karyawan.map(function(n){return '<button class="pillbtn" aria-pressed="'+(U.pxUser===n)+'" data-a="pxUser" data-v="'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div>'+
   '<div class="cap">Lokasi</div><div class="locs">'+S.lokasi.map(function(l){return '<button class="locbtn" style="'+hv(l)+'" aria-pressed="'+(U.pxLoc===l)+'" data-a="pxLoc" data-v="'+esc(l)+'"><span class="mk">'+short(l)+'</span><span class="grow"><b>'+esc(l)+'</b></span></button>'}).join('')+'</div>'+
@@ -573,9 +601,12 @@ function readAccurate(file){
 }
 
 /* ================= aksi ================= */
-function startCount(){S.screen='list';S.rak=null;U.rakDraft='';U.q='';U.cat='all';if(!S.sheets[sk()])S.sheets[sk()]='draft';
+function startCount(){U.lim=60;S.screen='list';S.rak=null;U.rakDraft='';U.q='';U.cat='all';if(!S.sheets[sk()])S.sheets[sk()]='draft';
   // ambil hitungan yang sudah ada di server (HP baru, atau admin melanjutkan)
-  if(navigator.onLine)api({a:'status',u:S.user,l:S.loc}).then(function(r){var have={};S.entries.forEach(function(e){have[e.id]=1});
+  if(navigator.onLine)api({a:'status',u:S.user,l:S.loc}).then(function(r){var have={},srv={};(r.hitungan||[]).forEach(function(e){srv[e.id]=1});
+    // baris yang sudah dihapus dari sheet Hitungan ikut dihapus dari HP
+    if(r.ok&&r.v>=2&&r.periode===S.periode)S.entries=S.entries.filter(function(e){return !(e.synced&&!e.hapus&&e.by===S.user&&e.loc===S.loc&&e.periode===S.periode&&!srv[e.id])});
+    S.entries.forEach(function(e){have[e.id]=1});
     (r.hitungan||[]).forEach(function(e){if(!have[e.id])S.entries.push({id:e.id,sku:e.sku,nama:item(e.sku).nama,loc:e.loc,rak:e.rak,by:e.by,via:e.via||'',lsn:+e.lsn||0,pcs:+e.pcs||0,qty:e.qty,raw:+e.lsn?(+e.lsn+' lusin'+(+e.pcs?' + '+e.pcs+' pcs':'')):'',time:e.time,synced:true,periode:S.periode})});
     if(r.status==='Dikunci')S.sheets[sk()]='locked';else if(S.sheets[sk()]==='locked'&&r.status==='Draf')S.sheets[sk()]='draft';save();render()}).catch(function(){});
   if(!locked()){U.enter=true;U.sheet='rak'}}
@@ -592,18 +623,22 @@ $app.addEventListener('click',function(ev){
     case 'toLogin':S.screen='login';U.sheet=null;break;
     case 'toList':S.screen='list';break;
     case 'toSummary':S.screen='summary';break;
-    case 'cat':U.cat=v;break;
-    case 'clearq':U.q='';break;
+    case 'cat':U.cat=v;U.lim=60;break;
+    case 'more':U.lim=(U.lim||60)+100;break;
+    case 'clearq':U.q='';U.lim=60;break;
+    case 'fotoAll':simpanFoto();render();return;
     case 'refresh':loadMaster(true).then(function(ok){toast(ok?'Data barang diperbarui':'Gagal memperbarui. Cek internet.')});return;
     case 'pickRak':U.enter=true;U.rakDraft='';U.sheet='rak';break;
     case 'setRak':S.rak=v;U.sheet=null;save();toast('Sekarang menghitung: '+v);return;
-    case 'rakCustom':{var val=U.rakDraft.replace(/\s+/g,' ').trim();if(!val)return;S.rak=val;var rs=(S.raks[S.loc]=S.raks[S.loc]||[]);if(rs.indexOf(val)<0)rs.push(val);U.rakDraft='';U.sheet=null;save();toast('Sekarang menghitung: '+val);return}
+    case 'rakCustom':{var val=rakKanon(U.rakDraft.replace(/\s+/g,' ').trim());if(!val)return;S.rak=val;var rs=(S.raks[S.loc]=S.raks[S.loc]||[]);if(rs.indexOf(val)<0)rs.push(val);U.rakDraft='';U.sheet=null;save();toast('Sekarang menghitung: '+val);return}
     case 'open':if(!S.rak&&!locked()){U.enter=true;U.sheet='rak';break}U.enter=true;U.editId=null;U.qty={LSN:'',PCS:''};U.cur=v;U.sheet='count';break;
     case 'zoom':U.zoom=true;break;
     case 'unzoom':U.zoom=false;break;
-    case 'closeSheet':if(U.sheet==='rak'&&!S.rak)return;U.sheet=null;U.zoom=false;U.editId=null;break;
+    case 'closeSheet':if(U.sheet==='rak'&&!S.rak)return;U.sheet=null;U.delSure=false;U.zoom=false;U.editId=null;break;
     case 'step':{var cur=+U.qty[v]||0;var nv=Math.max(0,cur+(+b.dataset.d));U.qty[v]=nv?String(nv):'';break}
-    case 'editEntry':{var e0=S.entries.filter(function(x){return x.id===v})[0];U.editId=v;U.qty={LSN:e0.lsn?String(e0.lsn):'',PCS:e0.pcs?String(e0.pcs):''};break}
+    case 'delEntry':{if(!U.delSure){U.delSure=true;break}var d=S.entries.filter(function(x){return x.id===U.editId})[0];U.delSure=false;U.editId=null;U.qty={LSN:'',PCS:''};
+      if(d){d.hapus=true;d.synced=false;delete d.err;d.time=Date.now();if(S.proxy)d.via=S.proxy;save();syncNow();toast('Hitungan '+d.rak+' ('+fmt(d.qty)+' PCS) dihapus')}if(!myHas(U.cur))U.sheet=null;break}
+    case 'editEntry':U.delSure=false;{var e0=S.entries.filter(function(x){return x.id===v})[0];U.editId=v;U.qty={LSN:e0.lsn?String(e0.lsn):'',PCS:e0.pcs?String(e0.pcs):''};break}
     case 'saveCount':{var q=qtyTotal(),raw=+U.qty.LSN?qtyText():'',lsn=+U.qty.LSN||0,pcs=+U.qty.PCS||0;
       if(U.editId){var e=S.entries.filter(function(x){return x.id===U.editId})[0];var old=e.qty;e.qty=q;e.raw=raw;e.lsn=lsn;e.pcs=pcs;e.time=Date.now();e.synced=false;delete e.err;if(S.proxy)e.via=S.proxy;U.editId=null;U.qty={LSN:'',PCS:''};save();syncNow();toast(e.rak+': '+old+' jadi '+q+' PCS');return}
       var ent={id:uid(),sku:U.cur,nama:item(U.cur).nama,loc:S.loc,rak:S.rak,by:S.user,via:S.proxy||'',lsn:lsn,pcs:pcs,qty:q,raw:raw,time:Date.now(),synced:false,periode:S.periode};
@@ -619,6 +654,7 @@ $app.addEventListener('click',function(ev){
     case 'logoutAdmin':S.admin=null;S.mode='staff';U.ad=null;save();break;
     case 'reloadAdmin':U.netErr='';loadAdmin();return;
     case 'atab':U.atab=v;break;
+    case 'aHome':U.atab='home';break;
     case 'proxyFor':{var p=v.split('|');startProxy(p[0],p[1]);toast('Melanjutkan hitungan '+p[0]+' di '+p[1]);return}
     case 'proxyNew':U.enter=true;U.pxUser=null;U.pxLoc=null;U.sheet='proxy';break;
     case 'pxUser':U.pxUser=v;break;
@@ -634,7 +670,7 @@ $app.addEventListener('click',function(ev){
 });
 function endProxy(){S.proxy=null;S.mode='admin';S.user=null;S.loc=null;S.rak=null;S.screen='login';U.sheet=null;U.atab='home';save();loadAdmin();render()}
 $app.addEventListener('input',function(ev){var id=ev.target.id;
-  if(id==='q')U.q=ev.target.value;else if(id==='aq')U.aq=ev.target.value;else if(id==='rakNew')U.rakDraft=ev.target.value;else if(id==='kode')U.kodeDraft=ev.target.value;
+  if(id==='q'){U.q=ev.target.value;U.lim=60}else if(id==='aq')U.aq=ev.target.value;else if(id==='rakNew')U.rakDraft=ev.target.value;else if(id==='kode')U.kodeDraft=ev.target.value;
   else if(id&&id.indexOf('u-')===0){U.qty[id.slice(2)]=ev.target.value.replace(/\D/g,'').slice(0,5)}else return;
   render();});
 $app.addEventListener('change',function(ev){if(ev.target.id==='accFile'&&ev.target.files[0])readAccurate(ev.target.files[0])});

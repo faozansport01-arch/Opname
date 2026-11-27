@@ -1,9 +1,9 @@
 // Service worker: menyimpan aplikasi di HP supaya bisa dibuka tanpa internet,
 // dan menyimpan foto barang yang pernah dilihat.
-var VERSI = 'opname-v1';
+var VERSI = 'opname-v6';
 var SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'xlsx.full.min.js'];
 var FOTO = 'opname-foto-v1';
-var MAKS_FOTO = 1500;
+var MAKS_FOTO = 4000;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
