@@ -272,6 +272,7 @@ function loadMaster(force){
       S.entries=S.entries.filter(function(e){return !e.synced});S.sheets={};
     }
     S.periode=aw.periode;S.karyawan=aw.karyawan||[];S.lokasi=aw.lokasi||[];S.raks=aw.rak||{};S.batas=aw.batasMinus||10;if(aw.admin&&aw.admin.length)S.admins=aw.admin;
+    if(aw.lembar){Object.keys(S.sheets).forEach(function(k){if(S.sheets[k]==='locked'&&aw.lembar[k]!=='Dikunci')S.sheets[k]='draft'});Object.keys(aw.lembar).forEach(function(k){if(aw.lembar[k]==='Dikunci')S.sheets[k]='locked'})}
     S.items=br.items||[];S.itemsTime=Date.now();U.netErr='';save();render();return true;
   }).catch(function(e){U.netErr=e.message;render();return false});
 }
@@ -465,12 +466,12 @@ function summary(){
     return '<div class="sect"><div class="cap" style="display:flex;justify-content:space-between;gap:8px;color:var(--h)"><span>'+esc(rk)+'</span><span>'+ss.length+' barang · '+fmt(es.reduce(function(a,e){return a+e.qty},0))+' pcs</span></div>'+
     '<div class="list" style="padding:0">'+ss.map(function(sku){var it=item(sku),q=es.filter(function(e){return e.sku===sku});var raw=q.map(function(e){return e.raw||(e.qty+' pcs')}).join(' + ');
       return '<button class="row" '+(locked()?'':'data-a="open" data-v="'+esc(sku)+'"')+' style="align-items:center"><span class="ph" style="width:48px;height:48px">'+pic(it)+'</span><span class="grow"><span class="nm" style="font-size:.86rem">'+esc(it.nama)+'</span><span class="sku">'+esc(raw)+(q.some(function(e){return e.via})?' · diinput admin':'')+(q.some(function(e){return !e.synced})?' · belum terkirim':'')+'</span></span><span class="cnt"><b class="num">'+fmt(q.reduce(function(a,e){return a+e.qty},0))+'</b><span>pcs</span></span></button>'}).join('')+'</div></div>'}
-  return proxyBar()+top(lk?'Ringkasan':'Cek sebelum selesai',esc(S.loc)+' · '+esc(S.user),'toList')+'<div class="body"><div class="pad">'+
+  return proxyBar()+top(lk?'Ringkasan':'Cek sebelum selesai',esc(S.loc)+' · '+esc(S.user),lk&&!S.proxy?'toLogin':'toList')+'<div class="body"><div class="pad">'+
   '<div class="stats"><div class="stat c5"><b class="num">'+skus.length+'</b><span>barang</span></div><div class="stat c1"><b class="num">'+raks.length+'</b><span>rak</span></div><div class="stat c2"><b class="num">'+fmt(tot)+'</b><span>total pcs</span></div></div>'+
   (errs.length?'<div class="note bad">'+I.alert+'<span>'+errs.length+' hitungan ditolak server ('+esc(errs[0].err)+'). Hubungi admin, lalu unduh cadangan di bawah.</span></div>':'')+
   (st==='locked-local'?'<div class="note warn">'+I.lock+'<span>Terkunci di HP. Akan terkirim dan terkunci di server begitu ada sinyal.</span></div>':st==='locked'?'<div class="note">'+I.check+'<span>Terkunci dan sudah diterima admin.</span></div>':np?'<div class="note warn">'+I.alert+'<span>'+np+' hitungan masih di HP dan akan terkirim otomatis saat ada sinyal.</span></div>':'<div class="note">'+I.check+'<span>Ini semua barang yang sudah dihitung, per rak. Ketuk barang untuk membetulkan angkanya sebelum dikunci.</span></div>')+
   (raks.length?raks.map(group).join(''):'<div class="note">Belum ada barang yang dihitung.</div>')+
-  (lk&&!S.proxy?'<div class="note adm">'+I.check+'<span><b>Cadangan di HP.</b> Kalau aplikasi atau internet bermasalah, unduh hasil hitunganmu sebagai file Excel, lalu kirim ke admin lewat WhatsApp.</span></div><button class="cta adm" data-a="backup" '+(skus.length?'':'disabled')+'>Unduh hasil hitungan saya (Excel)</button><button class="sec" data-a="toLogin">Pilih lokasi lain</button>':
+  (lk&&!S.proxy?'<div class="note adm">'+I.check+'<span><b>Cadangan di HP.</b> Kalau aplikasi atau internet bermasalah, unduh hasil hitunganmu sebagai file Excel, lalu kirim ke admin lewat WhatsApp.</span></div><button class="cta adm" data-a="backup" '+(skus.length?'':'disabled')+'>Unduh hasil hitungan saya (Excel)</button><button class="cta dark" data-a="toLogin">Kembali ke beranda</button>':
    '<button class="cta" data-a="askLock" '+(skus.length?'':'disabled')+'>'+(S.proxy?'Selesai dan kunci lembar '+esc(S.user):'Sudah benar, selesai input')+'</button><button class="sec" data-a="toList">Kembali menghitung</button><button class="sec" data-a="backup" '+(skus.length?'':'disabled')+'>Unduh cadangan sementara (Excel)</button>')+
   '</div></div>';
 }
@@ -608,7 +609,7 @@ function startCount(){U.lim=60;S.screen='list';S.rak=null;U.rakDraft='';U.q='';U
     if(r.ok&&r.v>=2&&r.periode===S.periode)S.entries=S.entries.filter(function(e){return !(e.synced&&!e.hapus&&e.by===S.user&&e.loc===S.loc&&e.periode===S.periode&&!srv[e.id])});
     S.entries.forEach(function(e){have[e.id]=1});
     (r.hitungan||[]).forEach(function(e){if(!have[e.id])S.entries.push({id:e.id,sku:e.sku,nama:item(e.sku).nama,loc:e.loc,rak:e.rak,by:e.by,via:e.via||'',lsn:+e.lsn||0,pcs:+e.pcs||0,qty:e.qty,raw:+e.lsn?(+e.lsn+' lusin'+(+e.pcs?' + '+e.pcs+' pcs':'')):'',time:e.time,synced:true,periode:S.periode})});
-    if(r.status==='Dikunci')S.sheets[sk()]='locked';else if(S.sheets[sk()]==='locked'&&r.status==='Draf')S.sheets[sk()]='draft';save();render()}).catch(function(){});
+    if(r.status==='Dikunci')S.sheets[sk()]='locked';else if(S.sheets[sk()]==='locked'&&(r.status==='Draf'||r.v>=2))S.sheets[sk()]='draft';save();render()}).catch(function(){});
   if(!locked()){U.enter=true;U.sheet='rak'}}
 function startProxy(user,loc){S.proxy=S.admin.nama;S.mode='staff';S.user=user;S.loc=loc;startCount();save();render()}
 $app.addEventListener('click',function(ev){
