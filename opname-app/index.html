@@ -271,7 +271,7 @@ function loadMaster(force){
     if(S.periode&&aw.periode!==S.periode){ // periode baru: buang hitungan lama yang sudah terkirim
       S.entries=S.entries.filter(function(e){return !e.synced});S.sheets={};
     }
-    S.periode=aw.periode;S.karyawan=aw.karyawan||[];S.lokasi=aw.lokasi||[];S.raks=aw.rak||{};S.batas=aw.batasMinus||10;
+    S.periode=aw.periode;S.karyawan=aw.karyawan||[];S.lokasi=aw.lokasi||[];S.raks=aw.rak||{};S.batas=aw.batasMinus||10;if(aw.admin&&aw.admin.length)S.admins=aw.admin;
     S.items=br.items||[];S.itemsTime=Date.now();U.netErr='';save();render();return true;
   }).catch(function(e){U.netErr=e.message;render();return false});
 }
