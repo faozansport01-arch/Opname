@@ -248,7 +248,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .urow.pcs .ubadge{background:var(--act)}.urow.pcs b{color:var(--act)}
 .urow.pcs .stepper button,.urow.pcs .stepper input{background:var(--surface);color:var(--act)}
 .urow.pcs:focus-within{box-shadow:0 0 0 2px var(--act)}
-.cek{font-size:.76rem;font-weight:800;color:var(--bad)}
+.cek{font-size:.82rem;font-weight:900;color:var(--bad)}
 #app.typing .bigph{width:72px;height:72px;border-radius:14px}
 #app.typing .rakhist{display:none}
 .binfo{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--muted);margin-bottom:8px}
@@ -256,6 +256,23 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .bduo .cta,.bduo .sec{padding:14px 10px;line-height:1.2;white-space:normal}
 @media (max-width:340px){.bduo{grid-template-columns:1fr}}
 .locbtn .chip{margin-left:auto;flex:none}
+.rkp.sd{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.rkp.kg{background:var(--raise);color:var(--muted);border-style:dashed}
+.rkp[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rkmap{display:flex;flex-wrap:wrap;gap:5px}
+.rkmap span{font-size:.72rem;font-weight:700;border-radius:8px;padding:5px 8px;border:1.5px solid transparent}
+.rkmap .d{background:var(--good-soft);color:var(--good)}
+.rkmap .k{background:var(--raise);color:var(--muted)}
+.rkmap .n{background:var(--surface);color:var(--bad);border:1.5px dashed var(--bad)}
+.lline{font-size:.76rem;color:var(--ink2);overflow-wrap:anywhere}
+.lline b{color:var(--ink)}
+.cekdi{font-size:.74rem;font-weight:700;color:var(--adm);background:var(--adm-soft);border-radius:8px;padding:5px 8px;justify-self:start}
+.loccard2{background:var(--surface);border-radius:16px;padding:12px;display:grid;gap:8px;border:0;text-align:left;width:100%;box-shadow:inset 5px 0 0 var(--h)}
+.loccard2 .h{display:flex;justify-content:space-between;font-weight:800}
+.loccard2 .h span:last-child{color:var(--adm);font-size:.78rem}
+.lochip{display:flex;flex-wrap:wrap;gap:6px}
+.lochip button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 11px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.lochip button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .hucta{background:var(--adm-soft);border-color:var(--adm)}
 .hucta .mk{background:var(--adm);color:#fff;font-size:1.1rem}
 .hucta b{color:var(--adm)}
@@ -287,6 +304,42 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .part{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700}
 .part span{flex:1}
+/* ---------- tablet dan PC: tata letak menyesuaikan lebar layar ---------- */
+.mtable,.mside{display:none}
+@media (min-width:700px){
+  #app{max-width:none}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 18px 16px}
+  .scrim{align-items:center;justify-content:center;padding:24px}
+  .sheet{max-width:600px;border-radius:24px;max-height:92%}
+  .sfoot{border-radius:0 0 24px 24px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+  .pad{padding-left:24px;padding-right:24px}
+}
+/* form hitung menempel di kanan, daftar tetap terlihat */
+@media (min-width:900px){
+  #app.dock>.top,#app.dock .body,#app.dock .bar-b{margin-right:min(440px,42vw)}
+  #app.dock .scrim.cnt{background:none;pointer-events:none;padding:0;justify-content:flex-end;align-items:stretch}
+  #app.dock .scrim.cnt .sheet{pointer-events:auto;width:min(440px,42vw);max-width:none;max-height:none;height:100%;border-radius:0;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.06);animation:none}
+  #app.dock .scrim.cnt .grab{display:none}
+  #app.dock .scrim.cnt .sfoot{border-radius:0}
+}
+@media (min-width:1100px){
+  .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app.dock .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app.adm{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #app.adm>.tabbar{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 12px 18px}
+  #app.adm>.tabbar::before{content:'Opname · Admin';font-weight:900;color:var(--adm);padding:2px 12px 14px}
+  #app.adm>.tabbar button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:.9rem;justify-content:flex-start}
+  #app.adm>.tabbar button[aria-selected="true"]{background:var(--adm-soft)}
+  #app.adm>.tabbar .badge{position:static;margin-left:auto}
+  #app.adm>.top,#app.adm>.body{grid-column:2}
+  .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+  .mgrid .mcards{display:none}
+  .mtable,.mside{display:grid;gap:10px}
+  .mside{position:sticky;top:0}
+  .mtable table td:first-child,.mtable table th:first-child{min-width:200px;max-width:none}
+  .mtable th,.mtable td{padding:8px 7px}
+}
 @media (prefers-reduced-motion:no-preference){.sheet.enter{animation:rise .2s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{transform:translateY(40px);opacity:.5}}}
 </style>
 </head>
@@ -306,8 +359,9 @@ var S;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!Array.isArray(S.entries))S=blank();
 if(!S.hu||Array.isArray(S.hu))S.hu={};if(!Array.isArray(S.huQ))S.huQ=[];
+if(!S.rakSudah)S.rakSudah={};if(!S.rakKosong)S.rakKosong={};if(!Array.isArray(S.kosongQ))S.kosongQ=[];
 var U={cat:'all',q:'',cur:null,qty:{LSN:'',PCS:''},editId:null,sheet:null,rakDraft:'',zoom:false,enter:false,toast:'',busy:false,
-  online:navigator.onLine,netErr:'',atab:'home',aq:'',mf:'minus',thr:null,ad:null,adLoading:false,pxUser:null,pxLoc:null,kodeDraft:'',adminDraft:null,huSel:{},huTo:[],huId:null,huLoc:null,huRak:'',huMode:'tambah',waMode:'semua',waLoc:true};
+  online:navigator.onLine,netErr:'',atab:'home',aq:'',mf:'minus',thr:null,ad:null,adLoading:false,pxUser:null,pxLoc:null,kodeDraft:'',adminDraft:null,huSel:{},huTo:[],huId:null,huLoc:null,huRak:'',huMode:'tambah',waMode:'semua',locDetail:null,accPer:''};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Penyimpanan HP penuh. Hapus data browser lain atau hubungi admin.')}}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}
 
@@ -345,7 +399,7 @@ function syncNow(){
   if(syncing||!navigator.onLine||!API)return Promise.resolve();
   var pend=S.entries.filter(function(e){return !e.synced});
   var locks=Object.keys(S.sheets).filter(function(k){return S.sheets[k]==='locked-local'});
-  if(!pend.length&&!locks.length&&!S.huQ.length)return Promise.resolve();
+  if(!pend.length&&!locks.length&&!S.huQ.length&&!S.kosongQ.length)return Promise.resolve();
   syncing=true;bg();
   var groups={};pend.forEach(function(e){var k=e.by+'|'+e.loc+'|'+(e.via||'')+'|'+(e.hu?1:0);(groups[k]=groups[k]||[]).push(e)});
   var chain=Promise.resolve();
@@ -365,6 +419,9 @@ function syncNow(){
     var p=k.split('|');if(S.entries.some(function(e){return !e.synced&&!e.err&&e.by===p[0]&&e.loc===p[1]}))return;
     var body={a:'kunci',by:p[0],loc:p[1]};if(S.proxy&&S.admin){body.kode=S.admin.kode;body.oleh=S.admin.nama}
     return api(null,body).then(function(){S.sheets[k]='locked';save()});
+  })});
+  S.kosongQ.slice().forEach(function(q){chain=chain.then(function(){
+    return api(null,{a:'rakKosong',loc:q.loc,rak:q.rak,by:q.by,batal:q.batal?1:0}).then(function(){S.kosongQ=S.kosongQ.filter(function(x){return x!==q&&!(x.loc===q.loc&&x.rak===q.rak&&x.t===q.t)});save()});
   })});
   S.huQ.slice().forEach(function(q){chain=chain.then(function(){
     if(S.entries.some(function(e){return e.hu===q.id&&!e.synced&&!e.err}))return;
@@ -387,6 +444,7 @@ function cek(force){
       else if(srv==='Dikunci'&&cur==null){S.sheets[k]='locked';ch=true}
       else if(srv!=='Dikunci'&&cur==='locked'){S.sheets[k]='draft';ch=true;if(l===here)msg='Lembar dibuka lagi oleh admin. Kamu bisa memperbaiki hitungan.'}});
     var hu=r.hu||[];if(JSON.stringify(hu)!==JSON.stringify(S.hu[user]||[])){S.hu[user]=hu;ch=true}
+    if(here&&r.rakSudah){var x1=JSON.stringify(r.rakSudah)+JSON.stringify(r.rakKosong||[]);if(x1!==JSON.stringify(S.rakSudah[here]||[])+JSON.stringify(S.rakKosong[here]||[])){S.rakSudah[here]=r.rakSudah;S.rakKosong[here]=kosongLokal(here,r.rakKosong||[]);ch=true}}
     if(ch){save();if(msg){U.toast=msg;clearTimeout(toastT);toastT=setTimeout(function(){U.toast='';bg()},4500)}bg()}
     return true}).catch(function(){cek.busy=false;return false});
 }
@@ -453,11 +511,13 @@ function render(){
   if(U.sheet==='lock')h+=lockSheet();
   if(U.sheet==='rak')h+=rakSheet();
   if(U.sheet==='proxy')h+=proxySheet();
+  if(U.sheet==='imp'&&U.imp)h+=impSheet();
   if(U.zoom&&U.cur&&item(U.cur).img)h+='<button class="zoombox" data-a="unzoom" aria-label="Tutup foto"><div><img src="'+esc(item(U.cur).img.replace(/sz=w\d+/,'sz=w800'))+'" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.src=\''+esc(item(U.cur).img)+'\'"><p>Ketuk di mana saja untuk menutup</p></div></button>';
   if(U.toast)h+='<div class="toast" role="status">'+esc(U.toast)+'</div>';
   var keep=document.activeElement&&document.activeElement.id,body=$app.querySelector('.body'),st=body?body.scrollTop:0,scr=S.screen+S.mode+U.atab;
   $app.innerHTML=h;U.enter=false;
   if(S.loc&&S.mode==='staff')$app.setAttribute('style',hv(S.loc));else $app.removeAttribute('style');
+  $app.classList.toggle('dock',U.sheet==='count'&&!!U.cur&&S.mode!=='admin'&&S.screen==='list');$app.classList.toggle('adm',S.mode==='admin'&&!!S.admin&&!!U.ad);
   var nb=$app.querySelector('.body');if(nb&&scr===render.last)nb.scrollTop=st;render.last=scr;
   if(keep&&['q','aq','rakNew','u-LSN','u-PCS','kode','huRak'].indexOf(keep)>=0){var f=document.getElementById(keep);if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}
 }
@@ -537,7 +597,7 @@ function countSheet(){
   var hist=all.length?'<div class="rakhist"><div class="hd"><span>Sudah dihitung di '+esc(S.loc)+'</span><span>PCS</span></div>'+
     all.map(function(e){return '<div class="r '+(e.rak===S.rak?'here':'')+'"><span class="grow"><b>'+esc(e.rak)+'</b><small>'+hm(e.time)+(e.raw?' · '+esc(e.raw):'')+(e.synced?'':' · belum terkirim')+(e.via?' · diinput admin':'')+(e.err?' · ditolak: '+esc(e.err):'')+'</small></span><b class="num">'+fmt(e.qty)+'</b>'+(lk?'':'<button class="mini" data-a="editEntry" data-v="'+esc(e.id)+'">Ubah</button>')+'</div>'}).join('')+
     '<div class="ft"><span>Total</span><span class="num">'+fmt(myQ(it.sku))+'</span></div></div>':'';
-  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(lk?'':'withfoot ')+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi jumlah"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div>'+
+  return '<div class="scrim cnt" data-a="closeSheet"><div class="sheet '+(lk?'':'withfoot ')+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi jumlah"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div>'+
   '<div class="hero"><button class="bigph" data-a="zoom" aria-label="Perbesar foto">'+pic(it,true)+'</button><div class="grow"><div class="nm">'+esc(it.nama)+'</div>'+(lk?'':'<div class="cek">Pastikan barang yang diinput sesuai</div>')+'<div class="facts"><span class="fact num">'+esc(it.sku)+'</span>'+(it.kat?'<span class="fact">'+esc(it.kat)+'</span>':'')+'<span class="fact loc">'+esc(S.loc)+'</span></div></div></div>'+hist+
   (lk?'<div class="note">'+I.lock+'<span>Lembar sudah dikunci, angka tidak bisa diubah dari HP karyawan.</span></div><button class="sec" data-a="closeSheet">Tutup</button>':
   '<div class="formhd"><span>'+(editing?'Ubah hitungan '+esc(editing.rak):'Hitungan baru di '+esc(S.rak))+'</span><small>isi yang ada saja</small></div>'+
@@ -549,12 +609,22 @@ function countSheet(){
   '</div></div>';
 }
 function rakKanon(v){var rs=S.raks[S.loc]||[];for(var i=0;i<rs.length;i++)if(rs[i].toLowerCase()===v.toLowerCase())return rs[i];return v}
-function rakSheet(){var rs=(S.raks[S.loc]||[]).slice();mine().forEach(function(e){if(!rs.some(function(r){return r.toLowerCase()===String(e.rak).toLowerCase()}))rs.push(e.rak)});var must=!S.rak;
+function kosongLokal(loc,srv){var m={};(srv||[]).forEach(function(r){m[r.toLowerCase()]=r});S.kosongQ.forEach(function(q){if(q.loc!==loc)return;if(q.batal)delete m[q.rak.toLowerCase()];else m[q.rak.toLowerCase()]=q.rak});return Object.keys(m).map(function(k){return m[k]})}
+function rakSudahHere(r){var lr=String(r).toLowerCase();return (S.rakSudah[S.loc]||[]).some(function(x){return String(x).toLowerCase()===lr})||mine().some(function(e){return String(e.rak).toLowerCase()===lr})}
+function rakKosongHere(r){var lr=String(r).toLowerCase();return kosongLokal(S.loc,S.rakKosong[S.loc]).some(function(x){return x.toLowerCase()===lr})}
+function rakSheet(){var rs=(S.raks[S.loc]||[]).slice();mine().forEach(function(e){if(!rs.some(function(r){return r.toLowerCase()===String(e.rak).toLowerCase()}))rs.push(e.rak)});var must=!S.rak,km=U.kosongMode;
+  var nS=rs.filter(rakSudahHere).length,nK=rs.filter(function(r){return !rakSudahHere(r)&&rakKosongHere(r)}).length;
   return '<div class="scrim" '+(must?'':'data-a="closeSheet"')+'><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Isi rak"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="'+(must?'toLogin':'closeSheet')+'" aria-label="Tutup">✕</button></div>'+
-  '<h3>Rak mana yang kamu hitung?</h3><p>'+esc(S.loc)+'. <b style="color:var(--bad)">Wajib diisi</b> sebelum menghitung, dan bisa diganti kapan saja.</p>'+
-  (rs.length?'<div class="cap">Pilih rak</div><div class="names">'+rs.map(function(r){return '<button class="pillbtn" aria-pressed="'+(S.rak===r)+'" data-a="setRak" data-v="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div><div class="cap">Rak lain? Tulis di sini</div>':'')+
+  (km?'<h3>Rak mana yang kosong?</h3><p>Ketuk rak yang <b>tidak ada barangnya sama sekali</b>. Ketuk lagi untuk membatalkan. Rak kosong tidak dianggap terlewat.</p>':
+  '<h3>Rak mana yang kamu hitung?</h3><p>'+esc(S.loc)+'. <b style="color:var(--bad)">Wajib diisi</b> sebelum menghitung, dan bisa diganti kapan saja.</p>')+
+  (rs.length?'<div class="cap">'+(km?'Tandai rak kosong':'Pilih rak')+' · '+nS+' dari '+rs.length+' sudah dihitung'+(nK?', '+nK+' kosong':'')+'</div><div class="names">'+rs.map(function(r){var sd=rakSudahHere(r),kg=!sd&&rakKosongHere(r);
+    return '<button class="pillbtn rkp'+(sd?' sd':kg?' kg':'')+'" aria-pressed="'+(!km&&S.rak===r)+'" data-a="'+(km?'rakKosong':'setRak')+'" data-v="'+esc(r)+'"'+(km&&sd?' disabled':'')+'>'+esc(r)+(sd?' ✓':kg?' · kosong':'')+'</button>'}).join('')+'</div>'+
+    '<div style="font-size:.74rem;color:var(--muted)">✓ = sudah ada hitungan di rak ini (oleh siapa pun)</div>':'')+
+  (km?'<button class="cta dark" data-a="kosongMode">Selesai menandai</button>':
+  (rs.length?'<div class="cap">Rak lain? Tulis di sini</div>':'')+
   '<div class="rakin"><input id="rakNew" class="field" enterkeyhint="done" placeholder="Tulis rak, mis. Rak D, Etalase kiri" aria-label="Nama rak" value="'+esc(U.rakDraft)+'"><button class="mini act" data-a="rakCustom" '+(U.rakDraft.trim()?'':'disabled')+'>Pakai</button></div>'+
-  (must?'<button class="sec" data-a="'+(S.proxy?'endProxy':'toLogin')+'">'+(S.proxy?'Batal, kembali ke admin':'Kembali pilih lokasi')+'</button>':'<button class="sec" data-a="closeSheet">Tutup</button>')+'</div></div>'}
+  (rs.length?'<button class="sec" data-a="kosongMode">Tandai rak kosong</button>':'')+
+  (must?'<button class="sec" data-a="'+(S.proxy?'endProxy':'toLogin')+'">'+(S.proxy?'Batal, kembali ke admin':'Kembali pilih lokasi')+'</button>':'<button class="sec" data-a="closeSheet">Tutup</button>'))+'</div></div>'}
 function lockSheet(){var es=mine(),sk2=uniq(es.map(function(e){return e.sku})),rk=uniq(es.map(function(e){return e.rak})),tot=es.reduce(function(a,e){return a+e.qty},0),np=es.filter(function(e){return !e.synced}).length,er=es.filter(function(e){return e.err}).length;
   return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Kunci lembar"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div><h3>Kunci lembar '+esc(S.loc)+'?</h3>'+
   '<div class="stats"><div class="stat c5"><b class="num">'+sk2.length+'</b><span>barang</span></div><div class="stat c1"><b class="num">'+rk.length+'</b><span>rak</span></div><div class="stat c2"><b class="num">'+fmt(tot)+'</b><span>PCS</span></div></div>'+
@@ -631,8 +701,20 @@ function loadAdmin(){if(!S.admin)return;U.adLoading=true;render();
   return api(null,{a:'admin',kode:S.admin.kode}).then(function(d){U.ad=d;U.adLoading=false;U.netErr='';if(U.thr==null)U.thr=d.batasMinus||10;render()})
     .catch(function(e){U.adLoading=false;U.netErr=e.message;if(/kode admin salah/i.test(e.message)){S.admin=null;save()}render()})}
 function agg(){var t={};((U.ad&&U.ad.hitungan)||[]).forEach(function(e){var r=t[e.sku]||(t[e.sku]={total:0,by:{},rows:[]});r.total+=e.qty;r.by[e.loc]=(r.by[e.loc]||0)+e.qty;r.rows.push(e)});return t}
-function missing(sku){var done={};(U.ad.hitungan||[]).forEach(function(e){if(e.sku===sku)done[e.loc+'|'+e.rak]=1});var out=[];Object.keys(U.ad.rakLalu||{}).forEach(function(k){var p=k.split('|');if(p[0]===sku&&!done[p[1]+'|'+p[2]])out.push({loc:p[1],rak:p[2],qty:U.ad.rakLalu[k]})});return out}
-function matchRows(){var t=agg(),acc=(U.ad&&U.ad.stokAccurate)||{};return S.items.filter(function(i){return acc[i.sku]!=null||t[i.sku]}).map(function(i){var c=(t[i.sku]&&t[i.sku].total)||0,a=acc[i.sku]||0,d=c-a;return {it:i,c:c,a:a,d:d,miss:d<=-U.thr?missing(i.sku):[]}})}
+function lk(x){return String(x).toLowerCase()}
+function rakStatus(loc){var w=((U.ad&&U.ad.rakWajib)||{})[loc]||[],hs=((U.ad&&U.ad.hitungan)||[]).filter(function(e){return e.loc===loc}),done={},kos={};
+  hs.forEach(function(e){done[lk(e.rak)]=1});((U.ad&&U.ad.rakKosong)||[]).forEach(function(k){if(k.loc===loc)kos[lk(k.rak)]=1});
+  var list=w.map(function(r){return {rak:r,st:done[lk(r)]?'d':kos[lk(r)]?'k':'n'}});
+  uniq(hs.map(function(e){return e.rak})).forEach(function(r){if(!w.some(function(x){return lk(x)===lk(r)}))list.push({rak:r,st:'d',extra:1})});
+  var wl=list.filter(function(x){return !x.extra});
+  return {list:list,wajib:wl.length,sudah:wl.filter(function(x){return x.st!=='n'}).length,belum:wl.filter(function(x){return x.st==='n'}).map(function(x){return x.rak})}}
+function rakAll(){var w=0,s0=0,b=[];S.lokasi.forEach(function(l){var r=rakStatus(l);w+=r.wajib;s0+=r.sudah;r.belum.forEach(function(x){b.push(l+' '+x)})});return {wajib:w,sudah:s0,belum:b}}
+function byLocRak(sku){var m={};((U.ad&&U.ad.hitungan)||[]).forEach(function(e){if(e.sku!==sku)return;var k=e.loc+'|'+e.rak;m[k]=(m[k]||0)+e.qty});return Object.keys(m).map(function(k){var p=k.split('|');return {loc:p[0],rak:p[1],qty:m[k]}}).sort(function(a,b){return b.qty-a.qty})}
+function locLine(r,locs){locs=locs||S.lokasi;return locs.map(function(l){return l+' '+fmt((r&&r.by[l])||0)}).join(' · ')}
+function cekDi(sku,loc){var br=byLocRak(sku).filter(function(x){return !loc||x.loc===loc});if(br.length)return 'Cek dulu di '+br[0].loc+' · '+br[0].rak+' (terhitung '+fmt(br[0].qty)+')';
+  var b=loc?rakStatus(loc).belum.map(function(x){return loc+' '+x}):rakAll().belum;return b.length?'Cek dulu rak yang belum dihitung: '+b.slice(0,5).join(', ')+(b.length>5?', …':''):'Belum terhitung di mana pun. Cari di semua lokasi.'}
+function accPerTxt(){var p=U.ad&&U.ad.accPer;if(!p)return '';var m=String(p).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);if(!m)return String(p);var bl=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return (+m[3])+' '+bl[+m[2]-1]+' '+m[1]+', jam '+m[4]+'.'+m[5]}
+function matchRows(){var t=agg(),acc=(U.ad&&U.ad.stokAccurate)||{};return S.items.filter(function(i){return acc[i.sku]!=null||t[i.sku]}).map(function(i){var r=t[i.sku],c=(r&&r.total)||0,a=acc[i.sku]||0,d=c-a;return {it:i,c:c,a:a,d:d,r:r}})}
 function atop(t,sub){return top(t,sub,U.atab!=='home'?'aHome':'logoutAdmin','Admin · '+S.admin.nama,'background:var(--adm)')}
 function admin(){
   if(!U.ad&&!U.adLoading&&!U.netErr&&navigator.onLine)setTimeout(loadAdmin,0);
@@ -649,14 +731,20 @@ function aHome(){
   return atop('Opname '+esc(U.ad.periode),'Diperbarui '+hm(Date.now())+' WIB')+'<div class="body"><div class="pad">'+
   '<div class="stats"><div class="stat c1"><b class="num">'+uniq(hs.map(function(e){return e.sku})).length+'</b><span>SKU terhitung</span></div><div class="stat c2"><b class="num">'+nLock+'/'+Object.keys(lem).length+'</b><span>lembar dikunci</span></div><div class="stat c5"><b class="num">'+fmt(hs.reduce(function(a,e){return a+e.qty},0))+'</b><span>total pcs</span></div></div>'+
   '<button class="sec" data-a="reloadAdmin">'+(U.adLoading?'<span class="spin"></span> Memuat…':'Muat ulang data')+'</button>'+
-  S.lokasi.map(function(l){var es=hs.filter(function(e){return e.loc===l});var ppl=Object.keys(lem).filter(function(k){return lem[k].loc===l});
+  '<div class="cards">'+S.lokasi.map(function(l){var es=hs.filter(function(e){return e.loc===l});var ppl=Object.keys(lem).filter(function(k){return lem[k].loc===l});
     return '<div class="loccard" style="'+hv(l)+'"><div class="h"><span>'+esc(l)+'</span><span class="num" style="font-size:.76rem;color:var(--muted)">'+uniq(es.map(function(e){return e.sku})).length+' SKU · '+uniq(es.map(function(e){return e.rak})).length+' rak · '+fmt(es.reduce(function(a,e){return a+e.qty},0))+' pcs</span></div>'+
     '<div class="people">'+(ppl.length?ppl.map(function(k){var x=lem[k];var last=es.filter(function(e){return e.by===x.by}).map(function(e){return e.time}).sort().pop();var mins=last?Math.round((Date.now()-last)/60000):null;
-      return '<div class="person"><span class="grow"><b>'+esc(x.by)+'</b> <span style="color:var(--muted);font-size:.74rem">'+(last?'terakhir kirim '+hm(last):'')+'</span></span>'+(x.status==='Dikunci'?'<span class="chip ok">Dikunci'+(x.oleh&&x.oleh!==x.by?' oleh '+esc(x.oleh):'')+'</span><button class="mini" data-a="unlock" data-v="'+esc(k)+'">Buka kunci</button>':(mins!=null&&mins>=30?'<span class="chip off">Tidak kirim '+mins+' mnt</span>':'<span class="chip dr">Menghitung</span>'))+'<button class="mini adm" data-a="proxyFor" data-v="'+esc(k)+'">Input atas nama</button></div>'}).join(''):'<span style="font-size:.8rem;color:var(--muted)">Belum ada penghitung</span>')+'</div></div>'}).join('')+
+      return '<div class="person"><span class="grow"><b>'+esc(x.by)+'</b> <span style="color:var(--muted);font-size:.74rem">'+(last?'terakhir kirim '+hm(last):'')+'</span></span>'+(x.status==='Dikunci'?'<span class="chip ok">Dikunci'+(x.oleh&&x.oleh!==x.by?' oleh '+esc(x.oleh):'')+'</span><button class="mini" data-a="unlock" data-v="'+esc(k)+'">Buka kunci</button>':(mins!=null&&mins>=30?'<span class="chip off">Tidak kirim '+mins+' mnt</span>':'<span class="chip dr">Menghitung</span>'))+'<button class="mini adm" data-a="proxyFor" data-v="'+esc(k)+'">Input atas nama</button></div>'}).join(''):'<span style="font-size:.8rem;color:var(--muted)">Belum ada penghitung</span>')+'</div></div>'}).join('')+'</div>'+
+  rakPantau()+
   '<button class="sec" data-a="proxyNew">Input atas nama karyawan lain</button>'+
   '<div class="note adm">'+I.alert+'<span>HP mati? Hitungan yang sudah tersimpan di HP tidak hilang dan terkirim otomatis begitu HP menyala lagi. Kalau HP rusak atau karyawan pulang, lanjutkan dengan <b>Input atas nama</b>. Barisnya ditandai "diinput admin".</span></div>'+
   '</div></div>';
 }
+function rakPantau(){var any=S.lokasi.some(function(l){return rakStatus(l).list.length});if(!any)return '';
+  var a=rakAll();
+  return '<div class="sect"><div class="cap">Kelengkapan rak · '+a.sudah+' dari '+a.wajib+' rak wajib</div><div class="cards">'+S.lokasi.map(function(l){var r=rakStatus(l);if(!r.list.length)return '';
+    return '<div class="loccard" style="'+hv(l)+'"><div class="h"><span>'+esc(l)+'</span><span class="num" style="font-size:.76rem;color:'+(!r.wajib?'var(--muted)':r.belum.length?'var(--bad)':'var(--good)')+'">'+(!r.wajib?'belum ada rak wajib':r.sudah+'/'+r.wajib+' rak'+(r.belum.length?' · '+r.belum.length+' belum':' · lengkap'))+'</span></div><div class="rkmap">'+r.list.map(function(x){return '<span class="'+x.st+'">'+esc(x.rak)+(x.st==='k'?' · kosong':'')+'</span>'}).join('')+'</div></div>'}).join('')+'</div>'+
+  '<div style="font-size:.74rem;color:var(--muted)">Hijau = sudah dihitung · abu = ditandai kosong · merah putus-putus = belum disentuh. Rak wajib diambil dari sheet <b>Rak</b>.</div></div>'}
 function aFind(){
   var t=agg(),q=U.aq.trim(),res=q?S.items.filter(function(i){return matchQ(i,q)}).slice(0,30):[],acc=U.ad.stokAccurate||{};
   return atop('Cari lokasi barang','Ada di lokasi dan rak mana, berapa?')+'<div class="body"><div class="sticky"><label class="searchbox">'+I.search+'<input id="aq" type="search" placeholder="Contoh: kneepad hitam" value="'+esc(U.aq)+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Cari lokasi barang"></label></div><div class="pad" id="aw" style="padding-top:4px">'+
@@ -668,29 +756,93 @@ function aFind(){
 function aMatch(){
   var acc=U.ad.stokAccurate||{},has=Object.keys(acc).length;
   var up='<label class="upload">'+(U.busy?'<span class="spin"></span> Membaca file…':(has?'Ganti file stok akhir Accurate':'Unggah file stok akhir Accurate'))+'<small>Laporan "Daftar Barang dan Jasa" dari Accurate (.xlsx/.xls/.csv). Dicocokkan lewat Kode Barang = SKU.</small><input id="accFile" type="file" accept=".xlsx,.xls,.csv"></label>';
-  if(!has)return atop('Cocokkan stok','Hasil hitung dibanding stok akhir Accurate')+'<div class="body"><div class="pad">'+up+'<div class="note">'+I.check+'<span>Bisa juga dengan menempel laporan Accurate di sheet <b>Stok Accurate</b> di spreadsheet Opname, lalu muat ulang.</span></div></div></div>';
-  var rows=matchRows(),neg=rows.filter(function(r){return r.d<=-U.thr}),missN=rows.filter(function(r){return r.miss.length}).length,ok=rows.filter(function(r){return r.d===0}).length;
-  if(U._pk!==U.ad){U._pk=U.ad;U._pairs=pairs(rows)}var prs=U._pairs;
-  var show=U.mf==='minus'?neg:U.mf==='miss'?rows.filter(function(r){return r.miss.length}):U.mf==='plus'?rows.filter(function(r){return r.d>0}):rows;show=show.slice().sort(function(a,b){return U.mf==='plus'?b.d-a.d:a.d-b.d}).slice(0,150);
+  var cut0='<div class="sect"><div class="cap">Stok Accurate per tanggal & jam (isi sebelum unggah)</div><input id="accPer" class="field" type="datetime-local" value="'+esc(U.accPer||defPer())+'"><div style="font-size:.74rem;color:var(--muted)">Barang yang datang atau terjual setelah jam ini tidak ikut dihitung. Pisahkan barang baru datang sampai opname selesai.</div></div>';
+  if(!has)return atop('Cocokkan stok','Hasil hitung dibanding stok akhir Accurate')+'<div class="body"><div class="pad">'+cut0+up+impUp()+'<div class="note">'+I.check+'<span>Bisa juga dengan menempel laporan Accurate di sheet <b>Stok Accurate</b> di spreadsheet Opname, lalu muat ulang.</span></div></div></div>';
+  var rows=matchRows(),neg=rows.filter(function(r){return r.d<=-U.thr}),ok=rows.filter(function(r){return r.d===0}).length,ra=rakAll();
   var bc=U.ad.accurateBelumCocok||[],hu=U.ad.hitungUlang||[],huS={};hu.forEach(function(h){if(h.status!=='Dibatalkan')huS[h.sku]=h});
   var hw=hu.filter(function(h){return h.status==='Menunggu'}).length,hd=hu.filter(function(h){return /^Selesai/.test(h.status)}).length,nSel=Object.keys(U.huSel).length;
   function huTag(sku){var h=huS[sku];if(!h)return '';return '<span class="hutag">Hitung ulang: '+(h.status==='Menunggu'?'menunggu ('+esc(h.untuk)+')':esc(String(h.status).toLowerCase())+(h.oleh?' oleh '+esc(h.oleh):'')+(h.selesai?' '+hm(h.selesai):''))+'</span>'}
-  return atop('Cocokkan stok',Object.keys(acc).length+' SKU dari Accurate'+(U.ad.periodeLalu?' · dibanding rak '+esc(U.ad.periodeLalu):''))+'<div class="body"><div class="pad">'+
-  '<div class="stats"><div class="stat c4"><b class="num">'+neg.length+'</b><span>minus ≥ '+U.thr+'</span></div><div class="stat c3"><b class="num">'+missN+'</b><span>ada rak terlewat</span></div><div class="stat c2"><b class="num">'+ok+'</b><span>pas</span></div></div>'+
+  function card(r,loc){var sel=!!U.huSel[r.it.sku],br=byLocRak(r.it.sku);
+    return '<div class="match"><div class="top3"><span class="ph">'+pic(r.it)+'</span><span class="grow"><span class="nm" style="font-size:.86rem">'+esc(r.it.nama)+'</span><span class="sku num">'+esc(r.it.sku)+'</span></span><button class="mini '+(sel?'adm':'')+'" data-a="huPick" data-v="'+esc(r.it.sku)+'">'+(sel?'✓ Dipilih':'Hitung ulang')+'</button></div>'+
+    '<div class="nums"><div><span>Accurate</span><b class="num">'+fmt(r.a)+'</b></div><div><span>Terhitung</span><b class="num">'+fmt(r.c)+'</b></div><div class="'+(r.d<0?'neg':r.d>0?'pos':'zer')+'"><span>Selisih</span><b class="num">'+(r.d>0?'+':'')+fmt(r.d)+'</b></div></div>'+
+    '<div class="lline">'+S.lokasi.map(function(l){var v=(r.r&&r.r.by[l])||0;return (l===loc?'<b>':'')+esc(l)+' '+fmt(v)+(l===loc?'</b>':'')}).join(' · ')+'</div>'+
+    (loc&&br.length?'<div class="lline">Rak: '+esc(br.map(function(x){return x.loc+' '+x.rak+' '+fmt(x.qty)}).join(', '))+'</div>':'')+
+    (r.d<0?'<span class="cekdi">'+esc(cekDi(r.it.sku))+'</span>':'')+huTag(r.it.sku)+'</div>'}
+  var head=atop('Cocokkan stok',Object.keys(acc).length+' SKU dari Accurate'+(accPerTxt()?' · stok per '+esc(accPerTxt()):''));
+  var foot=(bc.length?'<div class="note warn">'+I.alert+'<span>'+bc.length+' baris Accurate tidak ditemukan di spreadsheet barang, mis. '+esc(bc.slice(0,3).join('; '))+'.</span></div>':'')+cut0+up+impUp()+
+    (nSel?'<div class="selbar"><span>'+nSel+' barang dipilih</span><button class="mini" data-a="huClear">Batal</button><button class="mini adm" data-a="huSendOpen">Kirim ke karyawan</button></div>':'')+'</div></div>';
+  if(U.mf==='loc'&&U.locDetail){var L=U.locDetail,rs=rakStatus(L),its=neg.filter(function(r){return r.r&&r.r.by[L]}).sort(function(a,b){return a.d-b.d});
+    return head+'<div class="body"><div class="pad"><button class="sec" data-a="locBack">‹ Semua lokasi</button>'+
+    '<div class="loccard2" style="'+hv(L)+'"><div class="h"><span>'+esc(L)+'</span><span>'+rs.sudah+'/'+rs.wajib+' rak</span></div><div class="lline">'+its.length+' barang minus ≥ '+U.thr+' pernah dihitung di sini'+(rs.belum.length?'. Rak belum dihitung: <b>'+esc(rs.belum.join(', '))+'</b>':'')+'</div></div>'+
+    (its.length?'<button class="cta adm" data-a="locHu">Kirim '+its.length+' barang ini ke hitung ulang</button>':'')+
+    (its.length?'<div class="cards">'+its.map(function(r){return card(r,L)}).join('')+'</div>':'<div class="note">Tidak ada barang minus besar yang dihitung di lokasi ini.</div>')+foot}
+  var show=U.mf==='minus'?neg:U.mf==='plus'?rows.filter(function(r){return r.d>0}):rows;show=show.slice().sort(function(a,b){return U.mf==='plus'?b.d-a.d:a.d-b.d}).slice(0,150);
+  var body;
+  if(U.mf==='loc'){var none=neg.filter(function(r){return !r.c});
+    body='<div class="loccard2" style="--h:var(--bad)"><div class="h"><span>Belum ditemukan di lokasi mana pun</span><span>'+none.length+' barang</span></div><div class="lline">Minus ≥ '+U.thr+' dan terhitung 0 di semua lokasi.'+(ra.belum.length?' Rak belum dihitung: <b>'+esc(ra.belum.join(', '))+'</b>':'')+'</div>'+
+      (none.length?'<div class="lline">'+none.slice(0,8).map(function(r){return esc(r.it.nama)+' <b class="neg">'+fmt(r.d)+'</b>'}).join('<br>')+(none.length>8?'<br>…':'')+'</div><button class="mini adm" data-a="noneHu" style="justify-self:start">Kirim '+none.length+' barang ini ke hitung ulang</button>':'')+'</div>'+
+      '<div class="cards">'+S.lokasi.map(function(l){var rs=rakStatus(l),es=U.ad.hitungan.filter(function(e){return e.loc===l}),nm=neg.filter(function(r){return r.r&&r.r.by[l]}).length;
+        return '<button class="loccard2" style="'+hv(l)+'" data-a="locOpen" data-v="'+esc(l)+'"><div class="h"><span>'+esc(l)+'</span><span>Lihat ›</span></div><div class="lline">'+fmt(es.reduce(function(a,e){return a+e.qty},0))+' pcs · '+(rs.wajib?rs.sudah+'/'+rs.wajib+' rak':uniq(es.map(function(e){return e.rak})).length+' rak')+' · <b class="neg">'+nm+' minus besar</b> dihitung di sini</div></button>'}).join('')+'</div>'}
+  else body=((U.mf==='minus'&&neg.length?'<button class="sec" data-a="huPickAll">Pilih semua minus ≥ '+U.thr+' untuk hitung ulang ('+neg.length+')</button>':'')+
+    (show.length?'<div class="mgrid"><div><div class="cards mcards">'+show.map(function(r){return card(r)}).join('')+'</div>'+mTable(show)+'</div>'+mSide(neg)+'</div>':'<div class="note">Tidak ada barang di filter ini.</div>'));
+  return head+'<div class="body"><div class="pad">'+
+  '<div class="stats"><div class="stat c4"><b class="num">'+neg.length+'</b><span>minus ≥ '+U.thr+'</span></div><div class="stat c3"><b class="num">'+(ra.wajib?ra.belum.length:'–')+'</b><span>rak belum dihitung</span></div><div class="stat c2"><b class="num">'+ok+'</b><span>pas</span></div></div>'+
   '<div class="duo eq"><button class="cta adm" data-a="dlLocal">Unduh hasil + selisih</button><button class="cta wa" data-a="openWa">Kirim ke WA</button></div>'+
   (hu.length?'<div class="note adm">'+I.alert+'<span style="flex:1">Hitung ulang: <b>'+hw+' menunggu</b> · '+hd+' selesai. Hasilnya langsung masuk ke angka Terhitung.</span>'+(hw?'<button class="mini" data-a="huCancelAll">'+(U.huCancelSure?'Yakin batalkan?':'Batalkan')+'</button>':'')+'</div>':'')+
-  '<div class="filt">'+[['minus','Minus besar'],['pair','Salah input? ('+prs.length+')'],['miss','Rak terlewat'],['plus','Lebih'],['all','Semua']].map(function(x){return '<button class="cat" aria-pressed="'+(U.mf===x[0])+'" data-a="mf" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<button class="cat" data-a="thr">Batas minus: '+U.thr+' pcs</button></div>'+
-  (U.mf==='pair'?pairView(prs):
-  (U.mf==='minus'&&neg.length?'<button class="sec" data-a="huPickAll">Pilih semua minus ≥ '+U.thr+' untuk hitung ulang ('+neg.length+')</button>':'')+
-  (!U.ad.periodeLalu?'<div class="note warn">'+I.alert+'<span>Belum ada arsip opname bulan lalu, jadi cek rak terlewat baru aktif mulai opname berikutnya.</span></div>':'')+
-  (show.map(function(r){var sel=!!U.huSel[r.it.sku];return '<div class="match"><div class="top3"><span class="ph">'+pic(r.it)+'</span><span class="grow"><span class="nm" style="font-size:.86rem">'+esc(r.it.nama)+'</span><span class="sku num">'+esc(r.it.sku)+'</span></span><button class="mini '+(sel?'adm':'')+'" data-a="huPick" data-v="'+esc(r.it.sku)+'">'+(sel?'✓ Dipilih':'Hitung ulang')+'</button></div>'+
-    '<div class="nums"><div><span>Accurate</span><b class="num">'+fmt(r.a)+'</b></div><div><span>Terhitung</span><b class="num">'+fmt(r.c)+'</b></div><div class="'+(r.d<0?'neg':r.d>0?'pos':'zer')+'"><span>Selisih</span><b class="num">'+(r.d>0?'+':'')+fmt(r.d)+'</b></div></div>'+huTag(r.it.sku)+
-    (r.miss.length?'<div class="miss"><span class="t">Kemungkinan ada rak yang belum dihitung</span>'+r.miss.map(function(m){return '<div class="ln"><span>'+esc(U.ad.periodeLalu)+': <b>'+esc(m.loc)+' · '+esc(m.rak)+'</b></span><span class="num">'+fmt(m.qty)+' pcs</span></div>'}).join('')+'<span>Rak ini belum dihitung bulan ini. Minta karyawan mengecek.</span></div>':'')+'</div>'}).join('')||'<div class="note">Tidak ada barang di filter ini.</div>'))+
-  (bc.length?'<div class="note warn">'+I.alert+'<span>'+bc.length+' baris Accurate tidak ditemukan di spreadsheet barang, mis. '+esc(bc.slice(0,3).join('; '))+'.</span></div>':'')+
-  up+
-  (nSel?'<div class="selbar"><span>'+nSel+' barang dipilih</span><button class="mini" data-a="huClear">Batal</button><button class="mini adm" data-a="huSendOpen">Kirim ke karyawan</button></div>':'')+
-  '</div></div>';
+  '<div class="filt">'+[['minus','Minus besar'],['loc','Per lokasi'],['plus','Lebih'],['all','Semua']].map(function(x){return '<button class="cat" aria-pressed="'+(U.mf===x[0])+'" data-a="mf" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<button class="cat" data-a="thr">Batas minus: '+U.thr+' pcs</button></div>'+
+  body+foot;
 }
+/* ---------- impor hasil hitung dari aplikasi lain (mis. kasir Sportsmart) ---------- */
+function impUp(){return '<label class="upload" style="border-color:var(--l2);background:var(--raise);color:var(--ink)">'+(U.impBusy?'<span class="spin"></span> Membaca file…':'Impor hasil hitung dari aplikasi lain')+'<small>File Excel/CSV berisi kolom SKU dan jumlah (PCS), misalnya hasil stock opname dari aplikasi kasir Sportsmart.</small><input id="impFile" type="file" accept=".xlsx,.xls,.csv"></label>'}
+function readImpor(file){
+  U.impBusy=true;render();
+  needXLSX().then(function(X){return file.arrayBuffer().then(function(buf){
+    var wb=X.read(buf,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],v=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+    function num(x){return typeof x==='number'?x:(Number(String(x).replace(/\./g,'').replace(',','.'))||0)}
+    var h=-1,c={};
+    for(var r=0;r<Math.min(v.length,40)&&h<0;r++){var row=v[r].map(function(x){return String(x).replace(/\s+/g,' ').trim().toUpperCase()}),k={};
+      row.forEach(function(x,i){
+        if(k.sku==null&&/^(SKU|KODE BARANG|KODE ITEM|KODE|ITEM CODE)$/.test(x))k.sku=i;
+        else if(k.tot==null&&/^(JUMLAH PCS|TOTAL PCS|QTY PCS)$/.test(x))k.tot=i;
+        else if(k.qty==null&&/^(QTY|KTS|JUMLAH|STOK|STOK FISIK|HASIL|HASIL HITUNG|KUANTITAS)/.test(x))k.qty=i;
+        else if(k.pcs==null&&x==='PCS')k.pcs=i;
+        else if(k.lsn==null&&x==='LUSIN')k.lsn=i;
+        else if(k.rak==null&&/^RAK/.test(x))k.rak=i;
+        else if(k.nama==null&&/^NAMA/.test(x))k.nama=i;
+        else if(k.by==null&&/^(PENGHITUNG|DIHITUNG OLEH|OLEH|PETUGAS)/.test(x))k.by=i});
+      if(k.sku!=null&&(k.tot!=null||k.qty!=null||k.pcs!=null)){h=r;c=k}}
+    if(h<0)throw new Error('Kolom SKU dan jumlah tidak ditemukan. Pastikan ada judul kolom "SKU" dan "Jumlah PCS" (atau Qty/Pcs).');
+    var bySku={};S.items.forEach(function(i){bySku[String(i.sku).trim().toUpperCase()]=i});
+    var rows=[],unk=[];
+    for(var i=h+1;i<v.length;i++){var raw=String(v[i][c.sku]).trim();if(!raw)continue;
+      var q=c.tot!=null?num(v[i][c.tot]):c.qty!=null?num(v[i][c.qty]):num(v[i][c.pcs])+(c.lsn!=null?num(v[i][c.lsn])*12:0);
+      if(!(q>0))continue;var it=bySku[raw.toUpperCase()];
+      if(!it){unk.push(raw+(c.nama!=null&&v[i][c.nama]?' '+v[i][c.nama]:''));continue}
+      rows.push({sku:it.sku,nama:it.nama,qty:Math.round(q),rak:c.rak!=null?String(v[i][c.rak]).trim():'',by:c.by!=null?String(v[i][c.by]).trim():''})}
+    if(!rows.length&&!unk.length)throw new Error('Tidak ada baris dengan jumlah lebih dari 0 di file ini.');
+    U.imp={file:file.name,rows:rows,unk:unk,loc:S.lokasi.indexOf('Sportsmart')>=0?'Sportsmart':S.lokasi[0]};U.enter=true;U.sheet='imp';
+  })}).catch(function(e){toast(e.message)}).then(function(){U.impBusy=false;render()});
+}
+function impSheet(){var m=U.imp,tot=m.rows.reduce(function(a,r){return a+r.qty},0),hs=(U.ad&&U.ad.hitungan)||[];
+  var lain=hs.filter(function(e){return e.loc===m.loc&&!/^IMP-/.test(e.id)}).length,lama=hs.filter(function(e){return e.loc===m.loc&&/^IMP-/.test(e.id)}).length;
+  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Impor hasil hitung"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div>'+
+  '<h3>Impor hasil hitung</h3><p>'+esc(m.file)+'</p>'+
+  '<div class="stats"><div class="stat c1"><b class="num">'+fmt(m.rows.length)+'</b><span>baris dikenali</span></div><div class="stat c5"><b class="num">'+fmt(tot)+'</b><span>total pcs</span></div><div class="stat c4"><b class="num">'+fmt(m.unk.length)+'</b><span>SKU tidak dikenal</span></div></div>'+
+  (m.unk.length?'<div class="note warn">'+I.alert+'<span>SKU ini tidak ada di data barang, jadi <b>tidak ikut dimasukkan</b>: '+esc(m.unk.slice(0,6).join('; '))+(m.unk.length>6?'; dan '+(m.unk.length-6)+' lainnya':'')+'. Samakan SKU-nya dengan Kode Barang Accurate.</span></div>':'')+
+  '<div class="cap">Masuk ke lokasi</div><div class="names">'+S.lokasi.map(function(l){return '<button class="pillbtn" aria-pressed="'+(m.loc===l)+'" data-a="impLoc" data-v="'+esc(l)+'">'+esc(l)+'</button>'}).join('')+'</div>'+
+  (lama?'<div class="note adm">'+I.alert+'<span>'+lama+' baris hasil impor sebelumnya di '+esc(m.loc)+' akan <b>diganti</b> dengan file ini, jadi tidak terhitung dua kali.</span></div>':'')+
+  (lain?'<div class="note warn">'+I.alert+'<span>'+esc(m.loc)+' juga punya '+lain+' hitungan dari aplikasi opname ini. Keduanya akan <b>dijumlah</b>. Pastikan barang yang sama tidak dihitung dua kali.</span></div>':'')+
+  '<button class="cta adm" data-a="impGo" '+(m.rows.length&&!U.busy?'':'disabled')+'>'+(U.busy?'<span class="spin"></span> Memasukkan…':'Masukkan '+fmt(m.rows.length)+' baris ke '+esc(m.loc))+'</button><button class="sec" data-a="closeSheet">Batal</button></div></div>'}
+function mTable(rows){
+  return '<div class="mtable"><div class="tablewrap"><table><thead><tr><th>Barang</th>'+S.lokasi.map(function(l){return '<th class="l" style="'+hv(l)+'">'+esc(l)+'</th>'}).join('')+'<th class="tot">Terhitung</th><th>Accurate</th><th>Selisih</th><th></th></tr></thead><tbody>'+
+  rows.map(function(r){var sel=!!U.huSel[r.it.sku];return '<tr><td>'+esc(r.it.nama)+'<span class="s">'+esc(r.it.sku)+'</span></td>'+S.lokasi.map(function(l){var v=(r.r&&r.r.by[l])||0;return '<td class="num '+(v?'':'z')+'">'+fmt(v)+'</td>'}).join('')+
+    '<td class="num tot">'+fmt(r.c)+'</td><td class="num">'+fmt(r.a)+'</td><td class="num '+(r.d<0?'neg':r.d>0?'pos':'zer')+'">'+(r.d>0?'+':'')+fmt(r.d)+'</td><td><button class="mini '+(sel?'adm':'')+'" data-a="huPick" data-v="'+esc(r.it.sku)+'" title="Pilih untuk hitung ulang">'+(sel?'✓':'Pilih')+'</button></td></tr>'}).join('')+
+  '</tbody></table></div></div>'}
+function mSide(neg){
+  return '<div class="mside"><div class="cap">Per lokasi</div>'+S.lokasi.map(function(l){var rs=rakStatus(l),nm=neg.filter(function(r){return r.r&&r.r.by[l]}).length;
+    return '<button class="loccard2" style="'+hv(l)+'" data-a="locJump" data-v="'+esc(l)+'"><div class="h"><span>'+esc(l)+'</span><span>'+(rs.wajib?rs.sudah+'/'+rs.wajib+' rak':'Lihat ›')+'</span></div><div class="lline"><b class="neg">'+nm+' minus besar</b> dihitung di sini</div>'+
+    (rs.list.length?'<div class="rkmap">'+rs.list.map(function(x){return '<span class="'+x.st+'">'+esc(x.rak)+'</span>'}).join('')+'</div>':'')+'</button>'}).join('')+'</div>'}
+function defPer(){var d=new Date(Date.now()+7*3600e3);return d.toISOString().slice(0,16)}
 /* ---------- salah input: pasangan barang mirip, satu minus satu lebih ---------- */
 function toks(n){return String(n||'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean)}
 function pairs(rows){var mi=rows.filter(function(r){return r.d<0}),pl=rows.filter(function(r){return r.d>0}),out=[];
@@ -714,26 +866,26 @@ function pairView(prs){
     '<button class="sec" data-a="huPickPair" data-v="'+esc(x.m.it.sku+'|'+x.p.it.sku)+'">Masukkan keduanya ke hitung ulang</button></div>'}).join('')}
 /* ---------- selisih untuk file dan WhatsApp ---------- */
 function selRows(){var t=agg(),acc=(U.ad&&U.ad.stokAccurate)||{};
-  return S.items.map(function(i){var r=t[i.sku],c=(r&&r.total)||0,a=acc[i.sku]||0;return {it:i,c:c,a:a,d:c-a,where:r?uniq(r.rows.map(function(e){return e.loc+' · '+e.rak})):[]}}).filter(function(r){return r.d!==0})
-    .map(function(r){r.miss=missing(r.it.sku);return r})
+  return S.items.map(function(i){var r=t[i.sku],c=(r&&r.total)||0,a=acc[i.sku]||0;return {it:i,c:c,a:a,d:c-a,r:r,where:r?byLocRak(i.sku).map(function(x){return x.loc+' · '+x.rak+' ('+x.qty+')'}):[]}}).filter(function(r){return r.d!==0})
     .sort(function(x,y){if((x.d<0)!==(y.d<0))return x.d<0?-1:1;return (x.d<0?x.d-y.d:y.d-x.d)||(x.it.nama<y.it.nama?-1:1)})}
-function waParts(){var rows=selRows(),lalu=U.ad.periodeLalu||'bulan lalu';
+function waLocs(){if(!Array.isArray(S.waLocs))S.waLocs=S.lokasi.slice();return S.lokasi.filter(function(l){return S.waLocs.indexOf(l)>=0})}
+function waParts(){var rows=selRows(),locs=waLocs(),ra=rakAll();
   if(U.waMode==='kurang')rows=rows.filter(function(r){return r.d<0});else if(U.waMode==='besar')rows=rows.filter(function(r){return r.d<=-U.thr});
   var kr=rows.filter(function(r){return r.d<0}),lb=rows.filter(function(r){return r.d>0});
   var tg=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
-  var head='*SELISIH STOCK OPNAME '+U.ad.periode+'*\nHasil hitung vs stok Accurate, '+tg+(U.waMode==='besar'?'\nHanya minus '+U.thr+' pcs atau lebih':'')+'\nKurang: '+kr.length+' barang'+(U.waMode==='semua'?' · Lebih: '+lb.length+' barang':'');
-  function blk(r,n){var x=n+'. '+r.it.nama+'\nHitung '+fmt(r.c)+' · Accurate '+fmt(r.a)+' · *'+(r.d<0?'kurang '+fmt(-r.d):'lebih '+fmt(r.d))+'*';
-    if(U.waLoc){x+=r.where.length?'\nDihitung: '+r.where.join(', '):'\nBelum dihitung';if(r.miss.length)x+='\nCek juga: '+r.miss.map(function(m){return m.loc+' '+m.rak+' ('+lalu+': '+m.qty+')'}).join(', ')}return x}
+  var head='*HASIL STOCK OPNAME*\n'+tg+(accPerTxt()?'\nStok Accurate per: '+accPerTxt():'')+(ra.wajib?'\nRak: '+ra.sudah+' dari '+ra.wajib+' sudah dihitung'+(ra.belum.length?'\nBelum: '+ra.belum.join(', '):''):'')+(U.waMode==='besar'?'\nHanya minus '+U.thr+' pcs atau lebih':'')+'\nKurang: '+kr.length+' barang'+(U.waMode==='semua'?' · Lebih: '+lb.length+' barang':'');
+  function blk(r,n){return n+'. '+r.it.nama+'\nSO '+fmt(r.c)+' · Accurate '+fmt(r.a)+' · *'+(r.d>0?'+':'')+fmt(r.d)+'*'+(locs.length?'\n'+locLine(r.r,locs):'')}
   var blocks=[];if(kr.length){blocks.push('*KURANG*');kr.forEach(function(r,i){blocks.push(blk(r,i+1))})}
   if(lb.length&&U.waMode==='semua'){blocks.push('*LEBIH*');lb.forEach(function(r,i){blocks.push(blk(r,i+1))})}
   if(!blocks.length)return [head+'\n\nTidak ada selisih.'];
   var MAX=20000,parts=[],cur=[];var len=head.length;
   blocks.forEach(function(b){if(cur.length&&len+b.length+2>MAX){parts.push(cur);cur=[];len=60}cur.push(b);len+=b.length+2});if(cur.length)parts.push(cur);
-  return parts.map(function(p,i){return (i===0?head:'*SELISIH STOCK OPNAME '+U.ad.periode+' (lanjutan)*')+(parts.length>1?'\n(Bagian '+(i+1)+' dari '+parts.length+')':'')+'\n\n'+p.join('\n\n')})}
-function waSheet(){var ps=waParts(),n=ps.length;
-  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Kirim ke WhatsApp"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div><h3>Kirim selisih ke WhatsApp</h3>'+
+  return parts.map(function(p,i){return (i===0?head:'*HASIL STOCK OPNAME (lanjutan)*')+(parts.length>1?'\n(Bagian '+(i+1)+' dari '+parts.length+')':'')+'\n\n'+p.join('\n\n')})}
+function waSheet(){var ps=waParts(),n=ps.length,locs=waLocs();
+  return '<div class="scrim" data-a="closeSheet"><div class="sheet '+(U.enter?'enter':'')+'" role="dialog" aria-label="Kirim ke WhatsApp"><div class="shead"><div class="grab"></div><button class="xbtn" data-a="closeSheet" aria-label="Tutup">✕</button></div><h3>Kirim hasil ke WhatsApp</h3>'+
   '<div class="seg">'+[['semua','Semua selisih'],['kurang','Kurang saja'],['besar','Minus ≥ '+U.thr]].map(function(x){return '<button aria-pressed="'+(U.waMode===x[0])+'" data-a="waMode" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
-  '<button class="mode" aria-pressed="'+U.waLoc+'" data-a="waLoc"><b>'+(U.waLoc?'✓ ':'')+'Tampilkan lokasi dan rak</b><small>'+(U.waLoc?'Ketuk untuk menyembunyikan supaya pesan lebih pendek':'Ketuk untuk menampilkan tempat barang dihitung')+'</small></button>'+
+  '<div class="cap">Tampilkan hasil hitung di lokasi</div><div class="lochip">'+S.lokasi.map(function(l){return '<button aria-pressed="'+(locs.indexOf(l)>=0)+'" data-a="waLocT" data-v="'+esc(l)+'">'+(locs.indexOf(l)>=0?'✓ ':'')+esc(l)+'</button>'}).join('')+'</div>'+
+  '<div style="font-size:.74rem;color:var(--muted)">'+(locs.length?'Lokasi yang dipilih tetap tampil walau 0. Pilihan diingat.':'Tidak ada lokasi dipilih, jadi tiap barang cukup 2 baris.')+'</div>'+
   '<div class="wapre">'+esc(ps[0].length>3000?ps[0].slice(0,3000)+'\n…':ps[0])+'</div>'+
   (n>1?'<p>Pesan terlalu panjang untuk satu chat, jadi dipecah menjadi <b>'+n+' bagian</b>. Kirim berurutan.</p>'+ps.map(function(p,i){return '<div class="part"><span>Bagian '+(i+1)+'</span><button class="mini" data-a="waCopy" data-v="'+i+'">Salin</button><button class="mini" style="background:var(--wa);border-color:var(--wa);color:#fff" data-a="waShare" data-v="'+i+'">Bagikan</button></div>'}).join(''):
    '<div class="duo eq"><button class="sec" data-a="waCopy" data-v="0">Salin teks</button><button class="cta wa" data-a="waShare" data-v="0">Bagikan ke WhatsApp</button></div>')+
@@ -757,7 +909,7 @@ function aHasil(){
   '<div class="tablewrap"><table><thead><tr><th>Barang</th>'+S.lokasi.map(function(l){return '<th class="l" style="'+hv(l)+'">'+esc(l)+'</th>'}).join('')+'<th class="tot">Total keseluruhan</th>'+(hasAcc?'<th>Stok Accurate</th><th>Selisih</th>':'')+'</tr></thead><tbody>'+
   shown.map(function(i){var r=t[i.sku],a=acc[i.sku]||0,d=r.total-a;return '<tr><td>'+esc(i.nama)+'<span class="s">'+esc(i.sku)+'</span></td>'+S.lokasi.map(function(l){var v=r.by[l]||0;return '<td class="num '+(v?'':'z')+'">'+fmt(v)+'</td>'}).join('')+'<td class="num tot">'+fmt(r.total)+'</td>'+(hasAcc?'<td class="num">'+fmt(a)+'</td><td class="num '+(d<0?'neg':d>0?'pos':'zer')+'">'+(d>0?'+':'')+fmt(d)+'</td>':'')+'</tr>'}).join('')+
   '</tbody></table></div>'+(counted.length>200?'<div class="hint" style="padding:0">Menampilkan 200 dari '+counted.length+'. Semua ada di file hasil.</div>':'')+
-  '<div class="lines"><div><span class="l">Sheet 1 · Total barang</span><b>kolom per lokasi + total keseluruhan'+(hasAcc?' + stok Accurate + selisih':'')+'</b></div><div><span class="l">Sheet 2 · Rincian</span><b>lokasi, rak, siapa yang input, jam</b></div>'+(hasAcc?'<div><span class="l">Sheet 3 · Selisih</span><b>barang yang beda dengan Accurate, minus terbesar di atas, lengkap dengan lokasi/rak dan rak terlewat</b></div>':'<div><span class="l">Selisih</span><b>muncul di file kalau stok Accurate sudah diunggah (menu Cocokkan)</b></div>')+'</div>'+
+  '<div class="lines"><div><span class="l">Sheet 1 · Total barang</span><b>kolom per lokasi + total keseluruhan'+(hasAcc?' + stok Accurate + selisih':'')+'</b></div><div><span class="l">Sheet 2 · Rincian</span><b>lokasi, rak, siapa yang input, jam</b></div>'+(hasAcc?'<div><span class="l">Sheet 3 · Selisih</span><b>barang yang beda dengan Accurate, minus terbesar di atas, lengkap dengan lokasi dan rak</b></div>':'<div><span class="l">Selisih</span><b>muncul di file kalau stok Accurate sudah diunggah (menu Cocokkan)</b></div>')+'</div>'+
   '</div></div>';
 }
 function aData(){
@@ -781,11 +933,11 @@ function dlLocal(){
   var t=agg(),acc=U.ad.stokAccurate||{},hasAcc=Object.keys(acc).length>0,hs=(U.ad.hitungan||[]).slice().sort(function(a,b){return a.sku<b.sku?-1:a.sku>b.sku?1:S.lokasi.indexOf(a.loc)-S.lokasi.indexOf(b.loc)});
   var r1=[['SKU','Nama Barang','Kategori'].concat(S.lokasi).concat(['Total keseluruhan']).concat(hasAcc?['Stok Accurate','Selisih']:[])].concat(S.items.map(function(i){var r=t[i.sku]||{total:0,by:{}},a=acc[i.sku]||0;return [i.sku,i.nama,i.kat].concat(S.lokasi.map(function(l){return r.by[l]||0})).concat([r.total]).concat(hasAcc?[a,r.total-a]:[])}));
   var r2=[['SKU','Nama Barang','Lokasi','Rak / bagian','Lusin','Pcs','Jumlah PCS','Diinput oleh','Tanggal & jam','Catatan']].concat(hs.map(function(e){return [e.sku,item(e.sku).nama,e.loc,e.rak,e.lsn||'',e.pcs||'',e.qty,e.by,tgl(e.time),[e.via?'Diinput admin '+e.via:'',e.cat||''].filter(String).join('. ')]}));
-  var r3=null,lalu=U.ad.periodeLalu||'bulan lalu';
-  if(hasAcc){var sl=selRows().map(function(r){return [r.it.nama,r.it.kat,r.c,r.a,r.d,r.where.join(', ')||'(belum dihitung)',r.miss.map(function(m){return m.loc+' · '+m.rak+' ('+lalu+': '+m.qty+')'}).join(', '),r.it.sku]});
-    r3=[['Nama Barang','Kategori','Hasil hitung','Stok Accurate','Selisih','Dihitung di','Rak terlewat','SKU']].concat(sl)}
+  var r3=null;
+  if(hasAcc){var sl=selRows().map(function(r){return [r.it.nama,r.it.kat,r.c,r.a,r.d,r.where.join(', ')||'(belum dihitung)',r.it.sku]});
+    r3=[['Nama Barang','Kategori','Hasil hitung','Stok Accurate','Selisih','Dihitung di','SKU']].concat(sl);if(accPerTxt())r3.unshift(['Stok Accurate per '+accPerTxt()])}
   needXLSX().then(function(X){var wb=X.utils.book_new();var a=X.utils.aoa_to_sheet(r1),b=X.utils.aoa_to_sheet(r2);a['!cols']=[{wch:16},{wch:44},{wch:14}];b['!cols']=[{wch:16},{wch:44},{wch:14},{wch:14}];X.utils.book_append_sheet(wb,a,'Total barang');X.utils.book_append_sheet(wb,b,'Rincian');
-    if(r3){var c=X.utils.aoa_to_sheet(r3);c['!cols']=[{wch:44},{wch:14},{wch:12},{wch:13},{wch:10},{wch:36},{wch:36},{wch:16}];X.utils.book_append_sheet(wb,c,'Selisih')}
+    if(r3){var c=X.utils.aoa_to_sheet(r3);c['!cols']=[{wch:44},{wch:14},{wch:12},{wch:13},{wch:10},{wch:40},{wch:16}];X.utils.book_append_sheet(wb,c,'Selisih')}
     X.writeFile(wb,'Hasil_Stock_Opname_'+U.ad.periode+'.xlsx');toast(r3?'File hasil + selisih disimpan di HP':'File hasil disimpan di HP (belum ada stok Accurate, jadi tanpa selisih)')}).catch(function(e){toast(e.message)});
 }
 function readAccurate(file){
@@ -796,7 +948,7 @@ function readAccurate(file){
     for(var r=0;r<Math.min(v.length,40)&&h<0;r++){var row=v[r].map(function(x){return String(x).replace(/\s+/g,' ').trim().toUpperCase()});var k=row.indexOf('KODE BARANG'),n=row.indexOf('NAMA BARANG'),q=-1;row.forEach(function(x,i){if(q<0&&/^KTS/.test(x))q=i});if(k>=0&&n>=0&&q>=0){h=r;iK=k;iN=n;iQ=q}}
     if(h<0)throw new Error('Kolom Kode Barang, Nama Barang, dan Kts tidak ditemukan di file ini.');
     var rows=[];for(var i=h+1;i<v.length;i++){var kode=String(v[i][iK]).trim(),nama=String(v[i][iN]).trim();if(!kode&&!nama)continue;var q0=v[i][iQ];var qty=typeof q0==='number'?q0:(Number(String(q0).replace(/\./g,'').replace(',','.'))||0);rows.push({kode:kode,nama:nama,qty:qty})}
-    return api(null,{a:'stokAccurate',kode:S.admin.kode,rows:rows}).then(function(r){toast('File Accurate terbaca: '+r.jumlah+' baris');return loadAdmin()});
+    return api(null,{a:'stokAccurate',kode:S.admin.kode,rows:rows,per:U.accPer||defPer()}).then(function(r){toast('File Accurate terbaca: '+r.jumlah+' baris');return loadAdmin()});
   })}).catch(function(e){toast(e.message)}).then(function(){U.busy=false;render()});
 }
 
@@ -847,12 +999,12 @@ $app.addEventListener('click',function(ev){
     case 'fotoAll':simpanFoto();render();return;
     case 'refresh':loadMaster(true).then(function(ok){toast(ok?'Data barang diperbarui':'Gagal memperbarui. Cek internet.')});return;
     case 'pickRak':U.enter=true;U.rakDraft='';U.sheet='rak';break;
-    case 'setRak':S.rak=v;U.sheet=null;save();toast('Sekarang menghitung: '+v);return;
+    case 'setRak':S.rak=v;U.sheet=null;U.kosongMode=false;save();toast('Sekarang menghitung: '+v);return;
     case 'rakCustom':{var val=rakKanon(U.rakDraft.replace(/\s+/g,' ').trim());if(!val)return;S.rak=val;var rs=(S.raks[S.loc]=S.raks[S.loc]||[]);if(rs.indexOf(val)<0)rs.push(val);U.rakDraft='';U.sheet=null;save();toast('Sekarang menghitung: '+val);return}
     case 'open':if(!S.rak&&!locked()){U.enter=true;U.sheet='rak';break}U.enter=true;U.editId=null;U.qty={LSN:'',PCS:''};U.cur=v;U.sheet='count';break;
     case 'zoom':U.zoom=true;break;
     case 'unzoom':U.zoom=false;break;
-    case 'closeSheet':if(U.sheet==='rak'&&!S.rak)return;U.sheet=null;U.delSure=false;U.zoom=false;U.editId=null;$app.classList.remove('typing');break;
+    case 'closeSheet':if(U.sheet==='rak'&&!S.rak)return;U.sheet=null;U.kosongMode=false;U.delSure=false;U.zoom=false;U.editId=null;$app.classList.remove('typing');break;
     case 'step':{var cur=+U.qty[v]||0;var nv=Math.max(0,cur+(+b.dataset.d));U.qty[v]=nv?String(nv):'';break}
     case 'delEntry':{if(!U.delSure){U.delSure=true;break}var d=S.entries.filter(function(x){return x.id===U.editId})[0];U.delSure=false;U.editId=null;U.qty={LSN:'',PCS:''};
       if(d){d.hapus=true;d.synced=false;delete d.err;d.time=Date.now();if(S.proxy)d.via=S.proxy;save();syncNow();toast('Hitungan '+d.rak+' ('+fmt(d.qty)+' PCS) dihapus')}if(!myHas(U.cur))U.sheet=null;break}
@@ -884,7 +1036,17 @@ $app.addEventListener('click',function(ev){
       api(null,{a:'kunci',by:pp[0],loc:pp[1],buka:true,kode:S.admin.kode,oleh:S.admin.nama}).then(function(){toast('Lembar '+pp[0]+' dibuka lagi. HP karyawan ikut terbuka dalam 30 detik.');loadAdmin()}).catch(function(e){toast(e.message);loadAdmin()});return}
     case 'openWa':U.enter=true;U.sheet='wa';break;
     case 'waMode':U.waMode=v;break;
-    case 'waLoc':U.waLoc=!U.waLoc;break;
+    case 'waLocT':var wl=waLocs(),ix=wl.indexOf(v);if(ix>=0)wl.splice(ix,1);else wl.push(v);S.waLocs=wl;save();break;
+    case 'locOpen':U.locDetail=v;break;
+    case 'impLoc':U.imp.loc=v;break;
+    case 'impGo':U.busy=true;render();api(null,{a:'impor',kode:S.admin.kode,oleh:S.admin.nama,loc:U.imp.loc,by:'Impor '+U.imp.loc,rows:U.imp.rows}).then(function(r){U.busy=false;U.sheet=null;U.imp=null;toast(r.masuk+' baris masuk ke '+r.loc+(r.dihapus?' (menggantikan '+r.dihapus+' baris impor lama)':''));return loadAdmin()}).catch(function(e){U.busy=false;render();toast(e.message)});return;
+    case 'locJump':U.mf='loc';U.locDetail=v;break;
+    case 'locBack':U.locDetail=null;break;
+    case 'locHu':matchRows().forEach(function(r){if(r.d<=-U.thr&&r.r&&r.r.by[U.locDetail])U.huSel[r.it.sku]=1});U.enter=true;U.sheet='huSend';break;
+    case 'noneHu':matchRows().forEach(function(r){if(r.d<=-U.thr&&!r.c)U.huSel[r.it.sku]=1});U.enter=true;U.sheet='huSend';break;
+    case 'kosongMode':U.kosongMode=!U.kosongMode;break;
+    case 'rakKosong':var on=!rakKosongHere(v);S.kosongQ.push({loc:S.loc,rak:v,by:S.user,batal:!on,t:Date.now()});S.rakKosong[S.loc]=kosongLokal(S.loc,S.rakKosong[S.loc]);
+      save();toast(on?v+' ditandai kosong':'Tanda kosong '+v+' dibatalkan');setTimeout(syncNow,0);break;
     case 'waShare':waShare(+v);return;
     case 'waCopy':waCopy(+v);return;
     case 'huPick':if(U.huSel[v])delete U.huSel[v];else U.huSel[v]=1;break;
@@ -898,7 +1060,7 @@ $app.addEventListener('click',function(ev){
     case 'huCancelAll':if(!U.huCancelSure){U.huCancelSure=true;break}U.huCancelSure=false;api(null,{a:'huBatal',kode:S.admin.kode,semua:true}).then(function(){toast('Hitung ulang yang menunggu dibatalkan');loadAdmin()}).catch(function(e){toast(e.message)});return;
     case 'pindah':{var pq=v.split('|');if(U.pdSure!==pq[0]){U.pdSure=pq[0];break}U.pdSure=null;U.busy=true;render();
       api(null,{a:'pindah',kode:S.admin.kode,oleh:S.admin.nama,id:pq[0],ke:pq[1],nama:item(pq[1]).nama}).then(function(){U.busy=false;toast('Hitungan dipindah ke '+item(pq[1]).nama);loadAdmin()}).catch(function(e){U.busy=false;toast(e.message)});return}
-    case 'mf':U.mf=v;U.pdSure=null;break;
+    case 'mf':U.mf=v;U.pdSure=null;U.locDetail=null;break;
     case 'thr':U.thr=U.thr===10?25:U.thr===25?5:10;break;
     case 'buatHasil':U.busy=true;render();api(null,{a:'buatHasil',kode:S.admin.kode}).then(function(r){U.busy=false;render();toast('File hasil dibuat');window.open(r.url,'_blank')}).catch(function(e){U.busy=false;toast(e.message)});return;
     case 'dlLocal':dlLocal();return;
@@ -915,6 +1077,7 @@ function updFind(){if(S.mode==='admin'&&U.atab==='find'&&U.ad)swap('#aw',aFind()
 function updFoot(){var f=$app.querySelector('.sfoot');if(f)f.innerHTML=footInner()}
 $app.addEventListener('input',function(ev){var t=ev.target,id=t.id;
   if(id==='q'){U.q=t.value;U.lim=60;var c=$app.querySelector('[data-a=clearq]');if(c)c.hidden=!U.q;clearTimeout(qT);qT=setTimeout(updList,200);return}
+  if(id==='accPer'){U.accPer=t.value;return}
   if(id==='aq'){U.aq=t.value;clearTimeout(qT);qT=setTimeout(updFind,250);return}
   if(id==='rakNew'){U.rakDraft=t.value;var b=$app.querySelector('[data-a=rakCustom]');if(b)b.disabled=!U.rakDraft.trim();return}
   if(id==='kode'){U.kodeDraft=t.value;var g=$app.querySelector('[data-a=adminGo]');if(g)g.disabled=!(U.adminDraft&&U.kodeDraft&&!U.busy);return}
@@ -925,7 +1088,7 @@ $app.addEventListener('focusin',function(ev){var t=ev.target;if(/^u-/.test(t.id|
   // kolom angka yang sedang diisi digeser ke atas tombol Simpan, setelah keyboard selesai muncul
   [80,350].forEach(function(ms){setTimeout(function(){if(document.activeElement===t){var row=t.closest('.urow')||t;try{row.scrollIntoView({block:'nearest'})}catch(e){}}},ms)})}});
 $app.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^u-/.test(a.id||''))$app.classList.remove('typing');if(U.dirty&&!typing()){U.dirty=false;render()}},80)});
-$app.addEventListener('change',function(ev){if(ev.target.id==='accFile'&&ev.target.files[0])readAccurate(ev.target.files[0])});
+$app.addEventListener('change',function(ev){if(ev.target.id==='accFile'&&ev.target.files[0])readAccurate(ev.target.files[0]);if(ev.target.id==='impFile'&&ev.target.files[0]){readImpor(ev.target.files[0]);ev.target.value=''}});
 $app.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;if(ev.target.id==='rakNew'){var b=$app.querySelector('[data-a=rakCustom]');if(b&&!b.disabled)b.click()}else if(ev.target.id==='kode'){var g=$app.querySelector('[data-a=adminGo]');if(g&&!g.disabled)g.click()}else if(ev.target.id==='q'||ev.target.id==='aq'||ev.target.id==='huRak'){ev.target.blur()}
   else if(ev.target.id==='u-LSN'){ev.preventDefault();var p=document.getElementById('u-PCS');if(p)p.focus()}
   else if(ev.target.id==='u-PCS'){ev.preventDefault();var sv=$app.querySelector('.sfoot .cta');if(sv&&!sv.disabled)sv.click();else ev.target.blur()}});
